@@ -1,0 +1,688 @@
+<div class="pagina">
+    <!-- MENÚ LATERAL -->
+    <aside class="menu">
+        <h2>
+            <img src="img/calendario-de-reloj-de-tiempo.png" class="icono-menu" alt="Logo">
+            KHRÓNOS-FMO
+        </h2>
+        <p>Facultad Multidisciplinaria Oriental</p>
+        <nav>
+            <a href="#inicio" (click)="mostrarVista('inicio', $event)" [class.activo]="vistaActual === 'inicio'" [attr.aria-current]="vistaActual === 'inicio' ? 'page' : null">
+                <img src="img/hogar.png" class="icono-menu" alt="">
+                Inicio
+            </a>
+            <a href="#laboratorios" (click)="mostrarVista('laboratorios', $event)" [class.activo]="vistaActual === 'laboratorios'" [attr.aria-current]="vistaActual === 'laboratorios' ? 'page' : null">
+                <img src="img/dispositivos.png" class="icono-menu" alt="">
+                Laboratorios
+            </a>
+            <a href="#calendario" (click)="mostrarVista('calendario', $event)" [class.activo]="vistaActual === 'calendario'" [attr.aria-current]="vistaActual === 'calendario' ? 'page' : null">
+                <img src="img/dias-del-calendario.png" class="icono-menu" alt="">
+                Calendario
+            </a>
+            <a href="#reservas" (click)="mostrarVista('reservas', $event)" [class.activo]="vistaActual === 'reservas'" [attr.aria-current]="vistaActual === 'reservas' ? 'page' : null">
+                <img src="img/calendario-reloj.png" class="icono-menu" alt="">
+                Mis reservas
+            </a>
+            <a href="#solicitudes" (click)="mostrarVista('solicitudes', $event)" [class.activo]="vistaActual === 'solicitudes'" [attr.aria-current]="vistaActual === 'solicitudes' ? 'page' : null">
+                <img src="img/sugerencia.png" class="icono-menu" alt="">
+                Solicitudes
+            </a>
+            <a href="#estudiantes" (click)="mostrarVista('estudiantes', $event)" [class.activo]="vistaActual === 'estudiantes'" [attr.aria-current]="vistaActual === 'estudiantes' ? 'page' : null">
+                <img src="img/Estudiantes.png" class="icono-menu" alt="">
+                Estudiantes
+            </a>
+            <a href="#reportes" (click)="mostrarVista('reportes', $event)" [class.activo]="vistaActual === 'reportes'" [attr.aria-current]="vistaActual === 'reportes' ? 'page' : null">
+                <img src="img/reporte.png" class="icono-menu" alt="">
+                Reportes de incidencia
+            </a>
+            <a href="#" (click)="salir($event)">
+                Cerrar sesión
+            </a>
+        </nav>
+    </aside>
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenido">
+        <!-- ENCABEZADO GENERAL -->
+        <header class="encabezado">
+            <div>
+                <h1 id="titulo-vista">{{ titulos[vistaActual] }}</h1>
+                <p id="descripcion-vista">{{ descripciones[vistaActual] }}</p>
+            </div>
+            <span class="usuario">
+                <img src="img/docente.png" class="icono-menu" alt="">
+                Docente
+            </span>
+        </header>
+        <p role="alert" class="mensaje">{{error}}</p>
+        <!-- SECCIÓN INICIO -->
+        <section class="vista" id="inicio" [class.activa]="vistaActual === 'inicio'">
+            <section class="resumen">
+              <!-- Espacios disponibles -->
+                <div class="caja">
+                    <div class="datos-tarjeta">
+                        <img src="img/computadora (1).png"
+                             class="icono-tarjeta"
+                             alt="Computadora">
+                        <div>
+                            <p>Espacios disponibles</p>
+                            <h2>{{disponibles}}</h2><small>Según estado registrado</small>
+                        </div>
+                    </div>
+                </div>
+                <!-- Reservas de hoy -->
+                <div class="caja">
+                    <div class="datos-tarjeta">
+                        <img src="img/mesa-de-reserva (1).png"
+                             class="icono-tarjeta"
+                             alt="Reservas">
+                        <div>
+                            <p>Reservas de hoy</p>
+                            <h2>{{reservasHoy}}</h2><small>Reservas aprobadas de hoy</small>
+                        </div>
+                    </div>
+                </div>
+                <!-- Solicitudes pendientes -->
+                <div class="caja">
+                    <div class="datos-tarjeta">
+                        <img src="img/reloj-tres.png"
+                             class="icono-tarjeta"
+                             alt="Solicitudes">
+                        <div>
+                            <p>Solicitudes pendientes</p>
+                            <h2>{{pendientes}}</h2><small>Solicitudes por revisar</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+        <!-- seccion de los laboratorios-->
+        <section class="vista" id="laboratorios" [class.activa]="vistaActual === 'laboratorios'">
+            <div class="caja laboratorios">
+                <h2>Laboratorios disponibles</h2>
+                <p>
+                    Aquí podrás consultar los laboratorios,
+                    sus características y disponibilidad.
+                </p>
+                <div class="tabla-contenedor"><table><thead><tr><th>Espacio</th><th>Ubicación</th><th>Capacidad</th><th>Estado</th></tr></thead><tbody>@for(x of espaciosTodos;track x.id){<tr><td>{{x.nombre}}</td><td>{{x.ubicacion}}</td><td>{{x.capacidad}}</td><td>{{x.estado}}</td></tr>} @empty {<tr><td colspan="4">Sin espacios</td></tr>}</tbody></table></div>
+            </div>
+        </section>
+        <!-- seccion del calendario-->
+            <section class="vista" id="calendario" [class.activa]="vistaActual === 'calendario'">
+                <div class="caja calendario">
+                    <div class="encabezado-calendario">
+                        <div>
+                            <h2>Calendario de laboratorios</h2>
+                            <p>
+                                Consulta la disponibilidad y los horarios
+                                de los espacios académicos.
+                            </p>
+                        </div>
+                        <img src="img/dias-del-calendario.png"
+                            alt="Calendario">
+                    </div>
+                    <!-- Aquí se generará el calendario -->
+                    <div id="calendario-reservas" #contenedorCalendario></div><h3>Horarios ordinarios</h3><div class="tabla-contenedor"><table><thead><tr><th>Espacio</th><th>Día</th><th>Horario</th><th>Vigencia</th></tr></thead><tbody>@for(h of horarios;track h.idHorario){<tr><td>{{nombreEspacio(h.idEspacio)}}</td><td>{{h.diaSemana}}</td><td>{{h.horaInicio}} – {{h.horaFinalizacion}}</td><td>{{h.fechaInicioVigencia}} – {{h.fechaFinVigencia}}</td></tr>} @empty {<tr><td colspan="4">Sin horarios</td></tr>}</tbody></table></div>
+                </div>
+            </section>
+
+        <!-- seccion reservas -->
+        <section class="vista" id="reservas" [class.activa]="vistaActual === 'reservas'">
+            <div class="caja">
+                <h2>Mis reservas</h2>
+                <p>
+                    Aquí podrás consultar el estado de las reservas
+                    que hayas solicitado.
+                </p>
+                <div class="tabla-contenedor">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Laboratorio</th>
+                                <th>Fecha</th>
+                                <th>Hora de inicio</th>
+                                <th>Hora de fin</th>
+                                <th>Estado</th><th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for(x of reservas;track x.id){<tr><td>{{x.laboratorio}}</td><td>{{x.fecha}}</td><td>{{x.horaInicio}}</td><td>{{x.horaFin}}</td><td>{{x.estado}} {{x.motivoRechazo}}</td><td>@if(x.estado==='pendiente'||x.estado==='aprobada'){<button type="button" [disabled]="ocupado" (click)="cancelar(x.id)">Cancelar</button>}</td></tr>} @empty {<tr><td colspan="6">Sin reservas</td></tr>}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        <!-- SECCIÓN SOLICITUDES -->
+        <section class="vista" id="solicitudes" [class.activa]="vistaActual === 'solicitudes'">
+            <div class="caja caja-solicitud">
+                <!-- Encabezado del formulario -->
+                <div class="encabezado-solicitud">
+                    <div class="icono-solicitud">
+                        <img src="img/sugerencia.png"
+                             alt="Solicitud de reserva">
+                    </div>
+                    <div>
+                        <h2>Nueva reserva</h2>
+                        <p>
+                            Completa los datos para solicitar un espacio.
+                        </p>
+                    </div>
+                </div>
+                <!-- Formulario de reserva -->
+                <form id="form-reserva" (submit)="pendienteApi($event, false)">
+                    <!-- INFORMACIÓN DE LA RESERVA -->
+                    <h3 class="subtitulo-solicitud">
+                        01. Información de la reserva
+                    </h3>
+                    <div class="campos-solicitud">
+                        <!-- Tipo de espacio -->
+                        <div class="campo-solicitud">
+                        <label for="tipo-espacio">
+                                Tipo de espacio
+                            </label>
+                            <select id="tipo-espacio"
+                                    name="tipo_espacio"
+                                    required (change)="cambiarTipo($event, false)">
+<option value="">
+                                    Seleccione un tipo de espacio
+                                </option>
+                                @for (opcion of tiposEspacio; track opcion.id) {
+                                    <option [value]="opcion.id">{{ opcion.nombre }}</option>
+                                }
+                            </select>
+                        </div>
+                        <!-- Laboratorio específico -->
+                        <div class="campo-solicitud">
+                            <label for="laboratorio">
+                                Laboratorio o aula
+                            </label>
+                            <select id="laboratorio"
+                                    name="laboratorio"
+                                    required>
+<option value="">
+                                    Seleccione un espacio
+                                </option>
+                                @for (opcion of espaciosSolicitud; track opcion.id) {
+                                    <option [value]="opcion.id">{{ opcion.nombre }}</option>
+                                }
+                            </select>
+                        </div>
+                        <!-- Fecha -->
+                        <div class="campo-solicitud campo-completo">
+                            <label for="fecha">
+                                Fecha de la reserva
+                            </label>
+                            <input type="date"
+                                   id="fecha"
+                                   name="fecha"
+                                   required>
+                        </div>
+                        <!-- Hora de inicio -->
+                        <div class="campo-solicitud">
+                            <label for="hora-inicio">
+                                Hora de inicio
+                            </label>
+                            <input type="time"
+                                   id="hora-inicio"
+                                   name="hora_inicio"
+                                   required>
+                        </div>
+                        <!-- Hora de finalización -->
+                        <div class="campo-solicitud">
+                            <label for="hora-fin">
+                                Hora de finalización
+                            </label>
+                            <input type="time"
+                                   id="hora-fin"
+                                   name="hora_fin"
+                                   required>
+                        </div>
+                    </div>
+                    <!-- INFORMACIÓN ACADÉMICA -->
+                    <h3 class="subtitulo-solicitud">
+                        02. Información académica
+                    </h3>
+                    <div class="campos-solicitud">
+                        <!-- Asignatura -->
+                        <div class="campo-solicitud">
+                            <label for="asignatura-reserva">
+                                Asignatura que se impartirá
+                            </label>
+                            <select id="asignatura-reserva"
+                                    name="asignatura" (change)="asignaturaReserva=$any($event.target).value; grupoReserva=''"
+                                    required>
+<option value="">
+                                    Seleccione una asignatura
+                                </option>
+                                @for (opcion of asignaturas; track opcion.id) {
+                                    <option [value]="opcion.id">{{ opcion.nombre }}</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="campo-solicitud"><label for="grupo-reserva">Grupo</label><select id="grupo-reserva" name="grupo" required (change)="grupoReserva=$any($event.target).value" [value]="grupoReserva"><option value="">Seleccione grupo</option>@for(g of gruposReserva;track g.idGrupo){<option [value]="g.idGrupo">{{g.grupo}}</option>}</select></div>
+<div class="campo-solicitud"><label>Cantidad de estudiantes</label><input type="number" [value]="cantidadGrupo" readonly></div>
+<div class="campo-solicitud campo-completo"><label for="motivo">Motivo de la reserva</label><select id="motivo" name="motivo" required><option value="">Seleccione motivo</option>@for(m of motivos;track m.idMotivo){<option [value]="m.idMotivo">{{m.motivo}}</option>}</select></div>
+<p>Los grupos se administran en Estudiantes. El equipo requerido no dispone de un campo en la API de reservas.</p></div>
+<!-- Aviso de aprobación -->
+                    <div class="aviso-solicitud">
+                        <span>ⓘ</span>
+                        <p>
+                            La solicitud deberá ser revisada por el
+                            encargado del espacio antes de su aprobación.
+                        </p>
+                    </div>
+                    <!-- Botones del formulario -->
+                    <div class="botones-solicitud">
+                        <button type="reset" class="boton-limpiar">
+                            Limpiar campos
+                        </button>
+                        <button type="submit" class="boton-solicitar" [disabled]="ocupado">
+                            Solicitar reserva
+                        </button>
+                    </div>
+                <p aria-live="polite">{{ mensajeReserva }}</p>
+                </form>
+            </div>
+        </section>
+        <!-- Sseccion estudiantes-->
+        <section class="vista" id="estudiantes" [class.activa]="vistaActual === 'estudiantes'">
+            <div class="caja estudiantes">
+                <h2>Gestión de estudiantes</h2>
+                <p class="descripcion-estudiantes">
+                    Administra los estudiantes de tus asignaturas
+                    y mantén sus datos actualizados.
+                </p>
+                <div class="estudiantes-grid">
+                    <!-- PANEL PARA CARGAR EXCEL -->
+<div class="panel-estudiantes"><h3>Crear grupo</h3><form (submit)="crearGrupo($event)"><label>Grupo<input name="grupo" required maxlength="100"></label><label>Asignatura<select name="codigoAsignatura" required><option value="">Seleccione</option>@for(a of asignaturas;track a.id){<option [value]="a.id">{{a.nombre}}</option>}</select></label><button class="boton-cargar" [disabled]="ocupado">Crear grupo</button></form></div>
+                    <div class="panel-estudiantes">
+                        <h3>Cargar estudiantes</h3>
+                        <label for="asignatura">
+                            Asignatura o grupo
+                        </label>
+                        <select id="asignatura" (change)="cambiarGrupoExcel($event)"><option value="">Seleccione grupo</option>@for(g of grupos;track g.idGrupo){<option [value]="g.idGrupo">{{g.grupo}} — {{g.codigoAsignatura}}</option>}</select>
+<label>Carrera predeterminada para Excel</label><select (change)="carreraExcel=$any($event.target).value"><option value="">Seleccione carrera</option>@for(c of carreras;track c.codigoCarrera){<option [value]="c.codigoCarrera">{{c.nombre}}</option>}</select>
+                        <!-- Zona de carga de Excel -->
+                        <div class="zona-excel">
+                            <div class="icono-excel">
+                                <img src="img/archivo-excel.png"
+                                     alt="Icono Excel">
+                            </div>
+                            <h3>Subir archivo Excel</h3>
+                            <p>
+                                Selecciona el archivo con el listado
+                                de tus estudiantes.
+                            </p>
+                            <input type="file"
+                                   id="archivo-excel"
+                                   class="input-archivo"
+                                   accept=".xlsx,.xls" (change)="seleccionarExcel($event)">
+                            <label for="archivo-excel"
+                                   class="boton-archivo">
+                                Elegir archivo
+                            </label>
+                            <p id="nombre-archivo"
+                               class="nombre-archivo">{{ archivoExcel?.name || "Ningún archivo seleccionado" }}</p>
+                            <button type="button"
+                                    id="btn-cargar-excel"
+                                    class="boton-cargar"
+                                    [disabled]="!archivoExcel || leyendoExcel" (click)="leerExcel()">
+                                {{ leyendoExcel ? "Leyendo archivo..." : "Previsualizar estudiantes" }}
+                            </button>
+                            <small>
+                                Formatos permitidos: XLSX y XLS
+                            </small>
+                            <p id="mensaje-excel"
+                               class="mensaje-excel"
+                               aria-live="polite" [class.error]="errorExcel" [class.exito]="!errorExcel">{{ mensajeExcel }}</p>
+                        </div>
+                        <!-- Indicaciones para el Excel -->
+                        <p class="indicacion-excel">
+                            El archivo debe contener las siguientes
+                            columnas:
+                            <strong>
+                                Carnet, Nombre, Apellido y Correo electrónico. CódigoCarrera opcional (si falta, seleccione la carrera predeterminada).
+                            </strong>
+                        </p>
+                    </div>
+                    <div class="panel-estudiantes"><h3>Estudiantes registrados del grupo</h3><div class="tabla-contenedor"><table><thead><tr><th>Carnet</th><th>Nombre</th><th>Acción</th></tr></thead><tbody>@for(x of registrados;track x.carnet){<tr><td>{{x.carnet}}</td><td>{{x.nombre}} {{x.apellido}}</td><td><button [disabled]="ocupado" (click)="quitar(x.carnet)">Retirar</button></td></tr>} @empty {<tr><td colspan="3">Seleccione un grupo o importe estudiantes</td></tr>}</tbody></table></div></div>
+<!-- PANEL DE ESTUDIANTES REGISTRADOS -->
+                    <div class="panel-estudiantes">
+                        <h3>Vista previa de estudiantes</h3><button type="button" class="boton-cargar" [disabled]="ocupado||!grupoExcel||!estudiantes.length" (click)="importar()">Guardar estudiantes del Excel</button>
+                        <div class="total-estudiantes">
+                            <div>
+                                <h2 id="cantidad-estudiantes">{{ estudiantes.length }}</h2>
+                                <small>Estudiantes en el archivo</small>
+                            </div>
+                            <span>
+                                <img src="img/Estudiantes.png"
+                                     class="icono-tarjeta"
+                                     alt="Estudiantes">
+                            </span>
+                        </div>
+                        <!-- Tabla de estudiantes -->
+                        <div class="tabla-contenedor">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Carnet</th>
+                                        <th>Nombre</th>
+                                        <th>Correo electrónico</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabla-estudiantes">
+                                    @for (estudiante of estudiantes; track estudiante.carnet) {
+                                        <tr><td>{{ estudiante.carnet }}</td><td>{{ estudiante.nombre }} {{ estudiante.apellido }}</td><td>{{ estudiante.correo }}</td></tr>
+                                    } @empty {
+                                        <tr><td colspan="3" class="sin-estudiantes">Todavía no hay estudiantes para previsualizar</td></tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+<!-- SECCIÓN REPORTES DE INCIDENCIAS -->
+<section class="vista" id="reportes" [class.activa]="vistaActual === 'reportes'">
+
+    <!-- Tarjetas de resumen -->
+    <div class="resumen-incidencias">
+        <div class="caja tarjeta-incidencia">
+            <div class="circulo-reporte">
+                <img src="img/reporte.png" alt="">
+            </div>
+            <div>
+                <p>Reportes realizados</p>
+                <h2 id="total-reportes">{{reportes.length}}</h2>
+                <small>Total de incidencias</small>
+            </div>
+        </div>
+        <div class="caja tarjeta-incidencia">
+            <div class="circulo-pendiente">
+                <img src="img/reloj-tres.png" alt="">
+            </div>
+            <div>
+                <p>En revisión</p>
+                <h2 id="reportes-pendientes">{{reportesPendientes}}</h2>
+                <small>Pendientes de revisión</small>
+            </div>
+        </div>
+        <div class="caja tarjeta-incidencia">
+            <div class="circulo-resuelto">
+                <img src="img/sugerencia.png" alt="">
+            </div>
+            <div>
+                <p>Resueltos</p>
+                <h2 id="reportes-resueltos">{{reportes.length-reportesPendientes}}</h2>
+                <small>Incidencias atendidas</small>
+            </div>
+        </div>
+    </div>
+    <!-- Formulario de incidencias -->
+    <div class="caja caja-reporte">
+        <!-- Encabezado -->
+        <div class="encabezado-reporte">
+            <div class="icono-reporte">
+                <img src="img/reporte.png" alt="">
+            </div>
+            <div>
+                <h2>Reporte de incidencias</h2>
+                <p>
+                    Registra cualquier daño o problema
+                    encontrado en los laboratorios y aulas.
+                </p>
+            </div>
+        </div>
+        <form id="form-reporte"
+              method="post"
+              enctype="multipart/form-data" (submit)="pendienteApi($event, true)">
+            <!-- INFORMACIÓN DE LA INSPECCIÓN -->
+                <h3 class="subtitulo-reporte">
+                01. Información de la inspección
+            </h3>
+            <div class="campos-reporte">
+                <!-- Tipo de espacio -->
+                <div class="campo-reporte">
+                    <label for="tipo-espacio-reporte">
+                        Tipo de espacio
+                    </label>
+                    <select id="tipo-espacio-reporte"
+                            name="tipo_espacio" required (change)="cambiarTipo($event, true)">
+<option value="">
+                            Seleccione un tipo de espacio
+                        </option>
+                                @for (opcion of tiposEspacio; track opcion.id) {
+                                    <option [value]="opcion.id">{{ opcion.nombre }}</option>
+                                }
+                            </select>
+                </div>
+                <!-- Laboratorio específico -->
+                <div class="campo-reporte">
+                    <label for="laboratorio-reporte">
+                        Laboratorio o aula
+                    </label>
+
+                    <select id="laboratorio-reporte"
+                            name="laboratorio" required>
+<option value="">
+                            Seleccione un espacio
+                        </option>
+                                @for (opcion of espaciosReporte; track opcion.id) {
+                                    <option [value]="opcion.id">{{ opcion.nombre }}</option>
+                                }
+                            </select>
+                </div>
+                <!-- Fecha -->
+                <div class="campo-reporte">
+                    <label for="fecha-reporte">
+                        Fecha de inspección
+                    </label>
+                    <input type="date"
+                           id="fecha-reporte"
+                           name="fecha_inspeccion"
+                           required>
+                </div>
+                <!-- Hora -->
+                <div class="campo-reporte">
+                    <label for="hora-reporte">
+                        Hora de inspección
+                    </label>
+                    <input type="time"
+                           id="hora-reporte"
+                           name="hora_inspeccion"
+                           required>
+                </div>
+                <!-- Momento de la inspección -->
+                <div class="campo-reporte campo-reporte-completo">
+                    <label>¿Cuándo detectó el problema?</label>
+                    <div class="momento-inspeccion">
+                        <label>
+                            <input type="radio"
+                                   name="momento"
+                                   value="antes" required>
+                            Antes de la clase
+                        </label>
+                        <label>
+                            <input type="radio"
+                                   name="momento"
+                                   value="durante">
+                            Durante la clase
+                        </label>
+                        <label>
+                            <input type="radio"
+                                   name="momento"
+                                   value="despues">
+                            Después de la clase
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <!-- DETALLES DE LA INCIDENCIA -->
+            <h3 class="subtitulo-reporte">
+                02. Detalles de la incidencia
+            </h3>
+            <div class="campos-reporte">
+                <!-- Tipo de incidencia -->
+                <div class="campo-reporte">
+                    <label for="tipo-incidencia">
+                        Tipo de incidencia
+                    </label>
+                    <select id="tipo-incidencia"
+                            name="tipo_incidencia" required>
+                        <option value="">
+                            Seleccione una incidencia
+                        </option>
+                        <option value="equipo-danado">
+                            Equipo dañado
+                        </option>
+                        <option value="equipo-faltante">
+                            Equipo faltante
+                        </option>
+                        <option value="falla-electrica">
+                            Falla eléctrica
+                        </option>
+                        <option value="conexion">
+                            Problemas de conexión
+                        </option>
+                        <option value="software">
+                            Fallas de software
+                        </option>
+                        <option value="mobiliario">
+                            Mobiliario dañado
+                        </option>
+                        <option value="limpieza">
+                            Problemas de limpieza
+                        </option>
+                        <option value="otro">
+                            Otro problema
+                        </option>
+                    </select>
+                </div>
+                <!-- Estado del equipo -->
+                <div class="campo-reporte">
+                    <label for="estado-equipo">
+                        Estado del equipo
+                    </label>
+                    <select id="estado-equipo"
+                            name="estado_equipo" required>
+                        <option value="">
+                            Seleccione un estado
+                        </option>
+                        <option value="parcial">
+                            Funciona parcialmente
+                        </option>
+                        <option value="inoperativo">
+                            No funciona
+                        </option>
+                        <option value="dano-fisico">
+                            Presenta daños físicos
+                        </option>
+                        <option value="faltante">
+                            Equipo faltante
+                        </option>
+                        <option value="no-aplica">
+                            No aplica
+                        </option>
+                    </select>
+                </div>
+                <!-- Equipo afectado -->
+                <div class="campo-reporte campo-reporte-completo">
+                    <label for="equipo-afectado">
+                        Equipo o elemento afectado
+                    </label>
+                    <input type="text"
+                           id="equipo-afectado"
+                           name="equipo_afectado"
+                           placeholder="Ej. Computadora número 05"
+                        required>
+                </div>
+                <!-- Código de inventario -->
+                <div class="campo-reporte campo-reporte-completo">
+                    <label for="codigo-inventario">
+                        Código de inventario (opcional)
+                    </label>
+                    <input type="text"
+                           id="codigo-inventario"
+                           name="codigo_inventario"
+                           placeholder="Ingrese el código del equipo">
+                </div>
+                <!-- Descripción -->
+                <div class="campo-reporte campo-reporte-completo">
+                    <label for="descripcion-incidencia">
+                        Descripción del problema
+                    </label>
+                    <textarea id="descripcion-incidencia"
+                              name="descripcion"
+                              rows="4"
+                              placeholder="Describe detalladamente el estado en el que encontraste el equipo..."
+                              required></textarea>
+                </div>
+            </div>
+            <!-- Aviso -->
+            <div class="aviso-reporte">
+                <span>ⓘ</span>
+                <p>
+                    La información será revisada por el
+                    administrador, quien podrá consultar el
+                    historial de reservas y las evidencias
+                    para investigar la incidencia.
+                </p>
+            </div>
+            <!-- Botones -->
+            <div class="botones-reporte">
+                <button type="reset" class="btn-limpiar-reporte">
+                    Limpiar campos
+                </button>
+                <button type="submit"
+                        id="btn-enviar-reporte" [disabled]="ocupado"
+                        class="btn-enviar-reporte">
+                    Enviar reporte
+                </button>
+            </div>
+            <p id="mensaje-reporte" aria-live="polite">{{ mensajeReporte }}</p>
+        </form>
+    </div>
+    <!--historial de los reportes -->
+    <div class="caja historial-reportes">
+        <div class="encabezado-historial">
+            <div>
+                <h2>Mis reportes de incidencias</h2>
+                <p>Consulta el estado de tus reportes.</p>
+            </div>
+            <select id="filtro-reportes" (change)="filtroReportes=$any($event.target).value">
+                <option value="todos">
+                    Todos los estados
+                </option>
+                <option value="PENDIENTE">
+                    Pendientes
+                </option>
+                <option value="EN_PROCESO">
+                    En revisión
+                </option>
+                <option value="RESUELTA">
+                    Resueltos
+                </option>
+         </select>
+        </div>
+        <div class="tabla-contenedor">
+            <table>
+                <thead>
+                    <tr>
+                        <th>N.º Reporte</th>
+                        <th>Fecha</th>
+                        <th>Laboratorio</th>
+                        <th>Incidencia</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-reportes">
+                    @for(x of reportesFiltrados;track x.idReporte){<tr><td>{{x.idReporte}}</td><td>{{x.fechaHora}}</td><td>{{nombreEspacio(x.idEspacio)}}</td><td>{{x.descripcion}}</td><td>{{x.estado}}</td><td>{{x.resolucion||'—'}}</td></tr>} @empty {<tr><td colspan="6">Sin reportes</td></tr>}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+    </main>
+</div>

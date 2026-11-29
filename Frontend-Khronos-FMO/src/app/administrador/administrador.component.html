@@ -1,0 +1,458 @@
+<div class="pagina">
+  <aside class="menu">
+    <h2><img src="img/calendario-de-reloj-de-tiempo.png" class="icono-menu" alt=""> Khrónos-FMO</h2>
+    <p>Facultad Multidisciplinaria Oriental</p>
+    <nav>
+      <a href="#inicio" (click)="mostrarVista('inicio', $event)" [class.activo]="vistaActual === 'inicio'" [attr.aria-current]="vistaActual === 'inicio' ? 'page' : null"><img src="img/hogar.png" class="icono-menu" alt=""> Inicio</a>
+      <a href="#solicitudes" (click)="mostrarVista('solicitudes', $event)" [class.activo]="vistaActual === 'solicitudes'" [attr.aria-current]="vistaActual === 'solicitudes' ? 'page' : null"><img src="img/sugerencia.png" class="icono-menu" alt=""> Solicitudes</a>
+      <a href="#laboratorios" (click)="mostrarVista('laboratorios', $event)" [class.activo]="vistaActual === 'laboratorios'" [attr.aria-current]="vistaActual === 'laboratorios' ? 'page' : null"><img src="img/dispositivos.png" class="icono-menu" alt=""> Laboratorios</a>
+      <a href="#usuarios" (click)="mostrarVista('usuarios', $event)" [class.activo]="vistaActual === 'usuarios'" [attr.aria-current]="vistaActual === 'usuarios' ? 'page' : null"><img src="img/usuarios-alt.png" class="icono-menu" alt=""> Usuarios</a>
+      <a href="#reportes" (click)="mostrarVista('reportes', $event)" [class.activo]="vistaActual === 'reportes'" [attr.aria-current]="vistaActual === 'reportes' ? 'page' : null"><img src="img/reporte.png" class="icono-menu" alt=""> Reportes de incidencias</a>
+      <a href="#historial" (click)="mostrarVista('historial', $event)" [class.activo]="vistaActual === 'historial'" [attr.aria-current]="vistaActual === 'historial' ? 'page' : null"><img src="img/reloj-historial.png" class="icono-menu" alt=""> Historial</a>
+      <a href="#horarios" (click)="mostrarVista('horarios', $event)" [class.activo]="vistaActual === 'horarios'">Horarios</a>
+      <a href="#" (click)="salir($event)"><img src="img/salir-alt.png" class="icono-menu" alt=""> Cerrar sesión</a>
+    </nav>
+  </aside>
+  <main class="contenido">
+    <header class="encabezado">
+      <div><h1>{{ titulos[vistaActual] }}</h1><p>Facultad Multidisciplinaria Oriental</p></div>
+      <span class="usuario"><img src="img/administrador.png" class="icono-menu" alt=""> Administrador</span>
+    </header>
+    <p role="alert" class="mensaje">{{ error }}</p>
+    <section class="vista" id="inicio" [class.activa]="vistaActual === 'inicio'">
+      <div class="resumen">
+        <div class="caja tarjeta-resumen"><div class="contenido-tarjeta"><div class="icono-tarjeta"><img src="img/laboratorios.png" alt="" class="icono-resumen"></div><div class="texto-tarjeta"><p>Laboratorios</p><h2>{{ resumen.laboratorios }}</h2><small>Espacios registrados</small></div></div></div>
+        <div class="caja tarjeta-resumen"><div class="contenido-tarjeta"><div class="icono-tarjeta"><img src="img/reservas.png" alt="" class="icono-resumen"></div><div class="texto-tarjeta"><p>Reservas</p><h2>{{ resumen.reservas }}</h2><small>Total de solicitudes</small></div></div></div>
+        <div class="caja tarjeta-resumen"><div class="contenido-tarjeta"><div class="icono-tarjeta"><img src="img/pendientes.png" alt="" class="icono-resumen"></div><div class="texto-tarjeta"><p>Pendientes</p><h2>{{ resumen.pendientes }}</h2><small>Solicitudes por revisar</small></div></div></div>
+        <div class="caja tarjeta-resumen"><div class="contenido-tarjeta"><div class="icono-tarjeta"><img src="img/aporbadas.png" alt="" class="icono-resumen"></div><div class="texto-tarjeta"><p>Aprobadas</p><h2>{{ resumen.aprobadas }}</h2><small>Reservas confirmadas</small></div></div></div>
+      </div>
+      <div class="caja"><h2>Resumen administrativo</h2><p class="mensaje">Seleccioná una opción del menú para gestionar el sistema.</p></div>
+    </section>
+    <section class="vista" id="solicitudes" [class.activa]="vistaActual === 'solicitudes'">
+      
+<!-- Encabezado de solicitudes -->
+<div class="caja caja-solicitudes">
+
+    <div class="encabezado-solicitudes">
+        <div>
+            <h2>Solicitudes de reserva</h2>
+            <p>Consulta las solicitudes de docentes y estudiantes.</p>
+        </div>
+
+        <img src="img/sugerencia.png" alt="Solicitudes">
+    </div>
+
+    <!-- Filtro de solicitudes -->
+    <div class="filtros-solicitudes">
+
+        <label for="filtro-estado">
+            Filtrar por estado
+        </label>
+
+        <select id="filtro-estado"
+                (change)="cambiarFiltro($event)">
+
+            <option value="todas">Todas las solicitudes</option>
+            <option value="pendiente">Pendientes</option>
+            <option value="aprobada">Aceptadas</option>
+            <option value="rechazada">Rechazadas</option><option value="cancelada">Canceladas</option>
+
+        </select>
+
+    </div>
+
+    <!-- Tabla de solicitudes -->
+    <div class="tabla-contenedor">
+
+        <table class="tabla-solicitudes">
+
+            <thead>
+                <tr>
+                    <th>Solicitante</th>
+                    <th>Laboratorio</th>
+                    <th>Fecha</th>
+                    <th>Horario</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @for (solicitud of solicitudesFiltradas; track solicitud.id) {
+
+                    <tr>
+
+                        <td>{{ solicitud.docente }}</td>
+
+                        <td>{{ solicitud.laboratorio }}</td>
+
+                        <td>{{ solicitud.fecha }}</td>
+
+                        <td>
+                            {{ solicitud.horaInicio }} -
+                            {{ solicitud.horaFin }}
+                        </td>
+
+                        <td>
+                            <span class="estado-solicitud"
+                                  [class.estado-pendiente]="solicitud.estado === 'pendiente'"
+                                  [class.estado-aprobada]="solicitud.estado === 'aprobada'"
+                                  [class.estado-rechazada]="solicitud.estado === 'rechazada'">
+
+                                {{ solicitud.estado }}
+
+                            </span>
+                        </td>
+
+                        <td>
+                            <div class="acciones-solicitud">
+
+                                <button type="button"
+                                        class="btn-detalles"
+                                        (click)="verDetalles(solicitud)">
+                                    Ver detalles
+                                </button>
+
+                                @if (solicitud.estado === 'pendiente') {
+                                    <span>Por resolver por el encargado</span>
+                                }
+
+                            </div>
+                        </td>
+
+                    </tr>
+
+                } @empty {
+
+                    <tr>
+                        <td colspan="6" class="sin-solicitudes">
+
+                            <img src="img/sugerencia.png" alt="">
+
+                            <p>No hay solicitudes registradas</p>
+
+                            <small>
+                                Aquí aparecerán las solicitudes
+                                enviadas por los docentes.
+                            </small>
+
+                        </td>
+                    </tr>
+
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p class="aviso-solicitudes" aria-live="polite">
+        {{ mensajeSolicitud }}
+    </p>
+
+</div>
+
+
+<!-- VENTANA PARA RECHAZAR -->
+
+@if (modalRechazo && solicitudSeleccionada) {
+
+    <div class="fondo-modal">
+
+        <div class="modal-solicitud"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="titulo-rechazo">
+
+            <div class="encabezado-modal">
+
+                <h2 id="titulo-rechazo">Rechazar solicitud</h2>
+
+                <button type="button"
+                        class="cerrar-modal"
+                        aria-label="Cerrar"
+                        (click)="cerrarModales()">
+                    &times;
+                </button>
+
+            </div>
+
+            <p>
+                Indica el motivo por el cual se rechazará
+                la solicitud de reserva.
+            </p>
+
+            <div class="informacion-solicitud">
+
+                <strong>Solicitante:</strong>
+                {{ solicitudSeleccionada.docente }}
+
+                <br>
+
+                <strong>Laboratorio:</strong>
+                {{ solicitudSeleccionada.laboratorio }}
+
+            </div>
+
+            <div class="campo-rechazo">
+
+                <label for="motivo-rechazo">
+                    Motivo del rechazo *
+                </label>
+
+                <textarea id="motivo-rechazo"
+                          rows="4"
+                          maxlength="500"
+                          placeholder="Describe el motivo del rechazo..."
+                          [value]="motivoRechazo"
+                          (input)="actualizarMotivo($event)">
+                </textarea>
+
+                <small>
+                    {{ motivoRechazo.length }}/500 caracteres
+                </small>
+
+            </div>
+
+            <div class="aviso-rechazo">
+
+                El motivo del rechazo podrá ser consultado
+                por el docente.
+
+            </div>
+
+            <div class="botones-modal">
+
+                <button type="button"
+                        class="btn-cancelar"
+                        (click)="cerrarModales()">
+                    Cancelar
+                </button>
+
+                <button type="button"
+                        class="btn-rechazar"
+                        [disabled]="!motivoRechazo.trim()"
+                        (click)="confirmarRechazo()">
+                    Confirmar rechazo
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+}
+
+
+<!-- VENTANA PARA ACEPTAR -->
+
+@if (modalAceptar && solicitudSeleccionada) {
+
+    <div class="fondo-modal">
+
+        <div class="modal-solicitud"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="titulo-aceptacion">
+
+            <div class="encabezado-modal">
+
+                <h2 id="titulo-aceptacion">Aceptar solicitud</h2>
+
+                <button type="button"
+                        class="cerrar-modal"
+                        aria-label="Cerrar"
+                        (click)="cerrarModales()">
+                    &times;
+                </button>
+
+            </div>
+
+            <p>
+                ¿Estás seguro de que deseas aprobar
+                esta solicitud de reserva?
+            </p>
+
+            <div class="informacion-solicitud">
+
+                <strong>Solicitante:</strong>
+                {{ solicitudSeleccionada.docente }}
+
+                <br>
+
+                <strong>Laboratorio:</strong>
+                {{ solicitudSeleccionada.laboratorio }}
+
+                <br>
+
+                <strong>Fecha:</strong>
+                {{ solicitudSeleccionada.fecha }}
+
+                <br>
+
+                <strong>Horario:</strong>
+                {{ solicitudSeleccionada.horaInicio }} -
+                {{ solicitudSeleccionada.horaFin }}
+
+            </div>
+
+            <div class="botones-modal">
+
+                <button type="button"
+                        class="btn-cancelar"
+                        (click)="cerrarModales()">
+                    Cancelar
+                </button>
+
+                <button type="button"
+                        class="btn-aceptar"
+                        (click)="confirmarAceptacion()">
+                    Confirmar aceptación
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+}
+
+
+<!-- VENTANA DE DETALLES -->
+
+@if (modalDetalles && solicitudSeleccionada) {
+
+    <div class="fondo-modal">
+
+        <div class="modal-solicitud"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="titulo-detalles">
+
+            <div class="encabezado-modal">
+
+                <h2 id="titulo-detalles">
+                    Detalles de la solicitud
+                </h2>
+
+                <button type="button"
+                        class="cerrar-modal"
+                        aria-label="Cerrar"
+                        (click)="cerrarModales()">
+                    &times;
+                </button>
+
+            </div>
+            <div class="detalles-solicitud">
+                <div>
+                    <small>Solicitante</small>
+                    <p>{{ solicitudSeleccionada.docente }}</p>
+                </div>
+                <div>
+                    <small>Laboratorio</small>
+                    <p>{{ solicitudSeleccionada.laboratorio }}</p>
+                </div>
+                <div>
+                    <small>Fecha</small>
+                    <p>{{ solicitudSeleccionada.fecha }}</p>
+                </div>
+                <div>
+                    <small>Horario</small>
+                    <p>
+                        {{ solicitudSeleccionada.horaInicio }} -
+                        {{ solicitudSeleccionada.horaFin }}
+                    </p>
+                </div>
+                <div>
+                    <small>Asignatura</small>
+                    <p>{{ solicitudSeleccionada.asignatura }}</p>
+                </div>
+                <div>
+                    <small>Cantidad de estudiantes</small>
+                    <p>
+                        {{ solicitudSeleccionada.cantidadEstudiantes }}
+                    </p>
+                </div>
+                <div class="detalle-completo">
+                    <small>Motivo de la reserva</small>
+                    <p>{{ solicitudSeleccionada.motivo }}</p>
+                </div>
+                <div class="detalle-completo">
+                    <small>Equipo requerido</small>
+                    <p>{{ solicitudSeleccionada.equipo || 'No especificado' }}</p>
+                </div>
+                @if (solicitudSeleccionada.tipoSolicitud) {
+                    <div class="detalle-completo"><small>Tipo de solicitud</small><p>{{solicitudSeleccionada.tipoSolicitud}}</p></div>
+                    <div class="detalle-completo"><small>Justificación</small><p>{{solicitudSeleccionada.justificacion}}</p></div>
+                }
+                @if (solicitudSeleccionada.estado === 'rechazada') {
+                    <div class="detalle-completo motivo-rechazado">
+                        <small>Motivo del rechazo</small>
+                        <p>
+                            {{ solicitudSeleccionada.motivoRechazo }}
+                        </p>
+                    </div>
+                }
+            </div>
+            <div class="botones-modal">
+                <button type="button"
+                        class="btn-cancelar"
+                        (click)="cerrarModales()">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+}
+
+    </section>
+    <section class="vista" id="laboratorios" [class.activa]="vistaActual === 'laboratorios'">
+      <div class="caja">
+        <div class="titulo-seccion"><h2>Laboratorios</h2><button type="button" class="boton principal" (click)="abrirEditor('espacio')">+ Agregar</button></div>
+        <div class="tabla-contenedor"><table><thead><tr><th>Laboratorio</th><th>Tipo</th><th>Capacidad</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>@for (x of espacios; track x.idEspacio) {<tr><td>{{x.nombreEspacio}}</td><td>{{nombreTipo(x.idEspacio)}}</td><td>{{x.capacidad}}</td><td>{{x.estado}}</td><td><button class="boton" (click)="abrirEditor('espacio',x)">Editar</button> <button class="boton" [disabled]="ocupado" (click)="eliminar('espacios/'+x.idEspacio)">Eliminar</button><form (submit)="asignarCategoria($event,x.idEspacio)"><select name="idCategoria" required><option value="">Categoría</option>@for(c of categorias;track c.idCategoria){<option [value]="c.idCategoria">{{c.nombre}}</option>}</select><select name="categoria" required><option value="">Tipo</option>@for(t of tipos;track t.id){<option [value]="t.id">{{t.nombre}}</option>}</select><button class="boton" [disabled]="ocupado">Asignar</button></form>@for(c of asociaciones;track c.idCategoriaEspacio){@if(c.idEspacio===x.idEspacio){<button class="boton" [disabled]="ocupado" (click)="eliminar('categoria-espacio/'+c.idCategoriaEspacio)">Quitar {{c.categoria}}</button>}}</td></tr>} @empty {<tr><td colspan="5">Sin espacios registrados</td></tr>}</tbody></table></div>
+      </div>
+    </section>
+    <section class="vista" id="usuarios" [class.activa]="vistaActual === 'usuarios'">
+      <div class="caja">
+        <div class="titulo-seccion"><h2>Usuarios registrados</h2><button type="button" class="boton principal" (click)="abrirEditor('usuario')">+ Nuevo usuario</button></div>
+        <div class="tabla-contenedor"><table><thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>@for(x of usuarios;track x.carnet){<tr><td>{{x.nombre}} {{x.apellido}} ({{x.carnet}})</td><td>{{x.correo}}</td><td>{{x.rol}}</td><td>Registrado</td><td><button class="boton" (click)="abrirEditor('usuario',x)">Editar</button> <button class="boton" [disabled]="ocupado" (click)="eliminar('usuarios/'+x.carnet)">Eliminar</button></td></tr>} @empty {<tr><td colspan="5">Sin usuarios</td></tr>}</tbody></table></div>
+      </div>
+    </section>
+    <section class="vista" id="reportes" [class.activa]="vistaActual === 'reportes'">
+      <div class="caja">
+        <div class="titulo-seccion"><h2>Reportes de incidencias</h2></div>
+        <p class="nota">Revisá las incidencias, las evidencias disponibles y el historial de reservas antes de determinar responsabilidades.</p>
+        <div class="tabla-contenedor"><table><thead><tr><th>N.º reporte</th><th>Solicitante</th><th>Espacio</th><th>Fecha de registro</th><th>Incidencia</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>@for(x of reportes;track x.idReporte){<tr><td>{{x.idReporte}}</td><td>{{x.carnetUsuario}}</td><td>{{nombreEspacio(x.idEspacio)}}</td><td>{{x.fechaHora}}</td><td>{{x.descripcion}}</td><td>{{x.estado}}</td><td>@if(x.estado!=='RESUELTA'){<button class="boton" [disabled]="ocupado" (click)="resolver(x.idReporte,'EN_PROCESO')">En revisión</button><button class="boton" [disabled]="ocupado" (click)="resolver(x.idReporte,'RESUELTA')">Resolver</button>} @else { {{x.resolucion}} }</td></tr>} @empty {<tr><td colspan="7">Sin reportes</td></tr>}</tbody></table></div>
+      </div>
+    </section>
+    <section class="vista" id="historial" [class.activa]="vistaActual === 'historial'">
+      <div class="caja">
+        <div class="titulo-seccion"><h2>Historial de actividades</h2></div>
+        <div class="tabla-contenedor"><table><thead><tr><th>Fecha y hora</th><th>Usuario</th><th>Actividad</th></tr></thead><tbody>@for(x of historial;track x.idHistorial){<tr><td>{{x.fechaHora}}</td><td>{{x.carnetUsuario}}</td><td>{{x.donde}} — {{x.modificacion}} {{x.motivo}}</td></tr>} @empty {<tr><td colspan="3">Sin actividades</td></tr>}</tbody></table></div>
+      </div>
+    </section>
+  <section class="vista" [class.activa]="vistaActual==='horarios'"><div class="caja"><div class="titulo-seccion"><h2>Horarios ordinarios</h2><button class="boton principal" (click)="abrirEditor('horario')">Agregar</button></div><div class="tabla-contenedor"><table><thead><tr><th>Espacio</th><th>Grupo</th><th>Día</th><th>Horario</th><th>Vigencia</th><th>Acciones</th></tr></thead><tbody>@for(h of horarios;track h.idHorario){<tr><td>{{nombreEspacio(h.idEspacio)}}</td><td>{{h.idGrupo}}</td><td>{{h.diaSemana}}</td><td>{{h.horaInicio}} – {{h.horaFinalizacion}}</td><td>{{h.fechaInicioVigencia}} – {{h.fechaFinVigencia}}</td><td><button class="boton" (click)="abrirEditor('horario',h)">Editar</button><button class="boton" [disabled]="ocupado" (click)="eliminar('horarios/'+h.idHorario)">Eliminar</button></td></tr>} @empty {<tr><td colspan="6">Sin horarios registrados</td></tr>}</tbody></table></div></div></section>
+@if(editor){<div class="editor-api"><div class="caja"><h2>{{seleccionado?'Editar':'Agregar'}} {{editor}}</h2><form (submit)="guardar($event)">
+@if(editor==='espacio'){
+<label>Nombre<input name="nombreEspacio" required maxlength="200" [value]="seleccionado?.nombreEspacio||''"></label>
+<label>Ubicación<select name="idUbicacion" required><option value="">Seleccionar</option>@for(x of ubicaciones;track x.idUbicacion){<option [value]="x.idUbicacion" [selected]="x.idUbicacion===seleccionado?.idUbicacion">{{x.nombre}}</option>}</select></label>
+<label>Capacidad<input name="capacidad" type="number" min="1" required [value]="seleccionado?.capacidad||''"></label>
+<label>Responsable<select name="carnetUsuario"><option value="">Sin responsable</option>@for(x of usuarios;track x.carnet){<option [value]="x.carnet" [selected]="x.carnet===seleccionado?.carnetUsuario">{{x.nombre}} {{x.apellido}}</option>}</select></label>
+<label>Estado<select name="estado">@for(v of ['Disponible','Reservado','En_mantenimiento'];track v){<option [value]="v" [selected]="v===(seleccionado?.estado||'Disponible')">{{v}}</option>}</select></label>
+} @else if(editor==='usuario'){
+<label>Carnet<input name="carnet" required maxlength="15" [readOnly]="!!seleccionado" [value]="seleccionado?.carnet||''"></label>
+<label>Rol<select name="idRol" required [value]="rolEditor||''" (change)="rolEditor=+$any($event.target).value"><option value="">Seleccionar</option>@for(x of roles;track x.idRol){<option [value]="x.idRol" [selected]="x.idRol===rolEditor">{{x.rol}}</option>}</select></label>
+@if(cuentaEstudiante){<p>Use el carnet de un estudiante previamente registrado. Su nombre y correo se obtienen del registro de estudiantes.</p>}
+@else{<label>Nombre<input name="nombre" required [value]="seleccionado?.nombre||''"></label><label>Apellido<input name="apellido" required [value]="seleccionado?.apellido||''"></label><label>Correo<input name="correo" type="email" required [value]="seleccionado?.correo||''"></label><label>Teléfono<input name="telefono" required maxlength="8" [value]="seleccionado?.telefono||''"></label>}
+<label>Contraseña (vacía al editar para conservarla)<input name="contrasena" type="password" minlength="8" maxlength="72" [required]="!seleccionado"></label>
+} @else {
+<label>Espacio<select name="idEspacio" required><option value="">Seleccionar</option>@for(x of espacios;track x.idEspacio){<option [value]="x.idEspacio" [selected]="x.idEspacio===seleccionado?.idEspacio">{{x.nombreEspacio}}</option>}</select></label><label>Grupo<select name="idGrupo" required><option value="">Seleccionar</option>@for(x of grupos;track x.idGrupo){<option [value]="x.idGrupo" [selected]="x.idGrupo===seleccionado?.idGrupo">{{x.grupo}} ({{x.codigoAsignatura}})</option>}</select></label><label>Día<select name="diaSemana">@for(v of ['Lunes','Martes','Miercoles','Jueves','Viernes','Sabado'];track v){<option [value]="v" [selected]="v===seleccionado?.diaSemana">{{v}}</option>}</select></label><label>Inicio<input type="time" name="horaInicio" required [value]="seleccionado?.horaInicio?.slice(0,5)||''"></label><label>Fin<input type="time" name="horaFinalizacion" required [value]="seleccionado?.horaFinalizacion?.slice(0,5)||''"></label><label>Desde<input type="date" name="fechaInicioVigencia" required [value]="seleccionado?.fechaInicioVigencia||''"></label><label>Hasta<input type="date" name="fechaFinVigencia" required [value]="seleccionado?.fechaFinVigencia||''"></label>
+}
+<p role="alert">{{error}}</p><button class="boton principal" [disabled]="ocupado">Guardar</button> <button type="button" class="boton" (click)="editor=null">Cancelar</button></form></div></div>}
+</main>
+</div>

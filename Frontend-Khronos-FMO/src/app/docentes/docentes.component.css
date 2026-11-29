@@ -1,0 +1,1251 @@
+/* ESTILOS GENERALES */
+* {
+    box-sizing: border-box;
+}
+
+:host { display: block; min-height: 100vh; }
+.pagina {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* MENÚ LATERAL */
+.menu {
+    width: 220px;
+    flex-shrink: 0;
+    background-color: #800d2b;
+    color: white;
+    padding: 20px;
+}
+
+.menu h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 21px;
+}
+
+.menu p {
+    font-size: 12px;
+    margin-bottom: 35px;
+}
+
+.menu nav {
+    display: flex;
+    flex-direction: column;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    margin-bottom: 5px;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.menu a:hover {
+    background-color: #a7334c;
+}
+
+.icono-menu {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+}
+/* CONTENIDO PRINCIPAL */
+.contenido {
+    flex: 1;
+    min-width: 0;
+    padding: 25px;
+}
+/* ENCABEZADO */
+
+.encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.encabezado h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.encabezado p {
+    margin: 5px 0;
+    color: #666;
+}
+
+.usuario {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: white;
+    padding: 10px;
+    border: 1px solid #e5e5e5;
+    border-radius: 5px;
+    font-size: 13px;
+}
+/* DISTRIBUCIÓN DE COLUMNAS */
+.columnas {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.columna-izquierda {
+    flex: 2;
+    min-width: 0;
+}
+
+.columna-derecha {
+    flex: 1;
+    min-width: 260px;
+}
+/* CUADROS BLANCOS */
+
+.caja {
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+    padding: 18px;
+    margin-bottom: 20px;
+}
+
+.caja h2 {
+    font-size: 18px;
+    margin-top: 0;
+}
+/* TARJETAS DEL RESUMEN */
+.resumen {
+    display: flex;
+    gap: 15px;
+}
+
+.resumen .caja {
+    flex: 1;
+    min-width: 0;
+}
+
+.datos-tarjeta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.icono-tarjeta {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.datos-tarjeta p {
+    font-size: 12px;
+    color: #555;
+    margin: 0;
+}
+
+.datos-tarjeta h2 {
+    font-size: 27px;
+    color: #800d2b;
+    margin: 8px 0 4px;
+}
+
+.datos-tarjeta small {
+    font-size: 11px;
+    color: #777;
+}
+/* CALENDARIO */
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 500px;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border: 1px solid #e5e5e5;
+    padding: 12px;
+    text-align: center;
+    font-size: 12px;
+}
+
+th {
+    background-color: #f0f1f4;
+    color: #444;
+}
+
+td {
+    height: 50px;
+}
+
+.mensaje,
+.laboratorios p {
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+    margin-top: 20px;
+}
+/* FORMULARIO DE RESERVA */
+form label {
+    display: block;
+    margin: 15px 0 7px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+form input,
+form select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: white;
+    font-family: Arial, sans-serif;
+}
+
+form button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 4px;
+    background-color: #800d2b;
+    color: white;
+    cursor: pointer;
+}
+
+form button:hover {
+    background-color: #a7334c;
+}
+/* SECCIÓN DE ESTUDIANTES */
+.estudiantes {
+    margin-top: 20px;
+}
+
+.estudiantes > h2 {
+    margin-top: 0;
+    font-size: 20px;
+}
+
+.descripcion-estudiantes {
+    color: #777;
+    font-size: 13px;
+    margin: 0 0 20px;
+    line-height: 1.5;
+}
+
+/* Distribución de los dos paneles */
+
+.estudiantes-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 20px;
+    align-items: start;
+}
+
+/* Paneles */
+
+.panel-estudiantes {
+    min-width: 0;
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+    padding: 18px;
+}
+
+.panel-estudiantes h3 {
+    font-size: 16px;
+    margin: 0 0 15px;
+}
+
+/* Selector de asignatura */
+
+.panel-estudiantes label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.panel-estudiantes select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: white;
+    font-size: 13px;
+}
+
+/* Zona para cargar Excel */
+
+.zona-excel {
+    margin-top: 20px;
+    padding: 22px 15px;
+    text-align: center;
+    background-color: #fcf7f9;
+    border: 2px dashed #c58a9c;
+    border-radius: 7px;
+}
+
+.icono-excel {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.zona-excel h3 {
+    color: #800d2b;
+    margin: 0 0 8px;
+}
+
+.zona-excel p {
+    font-size: 12px;
+    color: #777;
+    line-height: 1.5;
+}
+
+.zona-excel input[type="file"] {
+    width: 100%;
+    margin: 12px 0;
+    font-size: 12px;
+}
+
+.zona-excel input[type="file"]::file-selector-button {
+    padding: 9px 12px;
+    background-color: #800d2b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.zona-excel input[type="file"]::file-selector-button:hover {
+    background-color: #a7334c;
+}
+
+.zona-excel small {
+    display: block;
+    color: #888;
+    font-size: 11px;
+}
+
+/* Indicaciones del Excel */
+
+.indicacion-excel {
+    font-size: 12px;
+    color: #777;
+    line-height: 1.6;
+    margin: 15px 0 0;
+}
+
+/* Total de estudiantes */
+
+.total-estudiantes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    margin: 15px 0;
+    background-color: #fcf7f9;
+    border-radius: 6px;
+}
+
+.total-estudiantes h2 {
+    font-size: 27px;
+    color: #800d2b;
+    margin: 0 0 5px;
+}
+
+.total-estudiantes small {
+    color: #777;
+    font-size: 12px;
+}
+
+.total-estudiantes span {
+    font-size: 30px;
+}
+
+/* Tabla de estudiantes */
+
+.panel-estudiantes table {
+    width: 100%;
+    min-width: 350px;
+    border-collapse: collapse;
+}
+
+.panel-estudiantes th {
+    background-color: #f5f1f3;
+    color: #800d2b;
+}
+
+.panel-estudiantes th,
+.panel-estudiantes td {
+    padding: 11px 8px;
+    border: 1px solid #e5e5e5;
+    text-align: left;
+    font-size: 12px;
+}
+
+.sin-estudiantes {
+    text-align: center !important;
+    color: #888;
+    padding: 22px 10px !important;
+}
+/* ADAPTACIÓN PARA TABLETS */
+@media (max-width: 1050px) {
+
+    .columnas {
+        flex-direction: column;
+    }
+
+    .columna-izquierda,
+    .columna-derecha {
+        width: 100%;
+    }
+
+    .estudiantes-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* adaptacion para pantallas pequeñas */
+@media (max-width: 650px) {
+
+    .pagina {
+        flex-direction: column;
+    }
+
+    .menu {
+        width: 100%;
+    }
+
+    .menu nav {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .menu a {
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    .contenido {
+        padding: 15px;
+    }
+
+    .encabezado {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .resumen {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .resumen .caja {
+        width: 100%;
+    }
+    .estudiantes-grid {
+        grid-template-columns: 1fr;
+    }
+    
+
+}
+/* Ocultar todas las secciones */
+.vista {
+    display: none !important;
+}
+/* Mostrar únicamente la sección seleccionada */
+.vista.activa {
+    display: block !important;
+}
+/* Resaltar opción seleccionada */
+.menu a.activo {
+    background-color: #a7334c;
+    font-weight: bold;
+}
+/* CARGA Y LECTURA DEL ARCHIVO EXCEL */
+.zona-excel .input-archivo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+.zona-excel .boton-archivo {
+    display: inline-block;
+    padding: 10px 20px;
+    margin: 12px 0;
+    background-color: #800d2b;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+}
+.zona-excel .boton-archivo:hover {
+    background-color: #a7334c;
+}
+.zona-excel .input-archivo:focus + .boton-archivo {
+    outline: 2px solid #333;
+    outline-offset: 3px;
+}
+.nombre-archivo {
+    font-size: 12px;
+    color: #555;
+    overflow-wrap: anywhere;
+}
+.zona-excel .boton-cargar {
+    width: 100%;
+    padding: 11px;
+    margin: 10px 0 15px;
+    border: none;
+    border-radius: 5px;
+    background-color: #800d2b;
+    color: white;
+    cursor: pointer;
+}
+.zona-excel .boton-cargar:hover {
+    background-color: #a7334c;
+}
+.zona-excel .boton-cargar:disabled {
+    background-color: #aaa;
+    cursor: not-allowed;
+}
+.mensaje-excel {
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 12px;
+}
+.mensaje-excel.error {
+    color: #b00020;
+}
+.mensaje-excel.exito {
+    color: #26733b;
+}
+/* CAMPOS ADICIONALES DE SOLICITUDES */
+form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: white;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    resize: vertical;
+}
+form textarea:focus,
+form input:focus,
+form select:focus {
+    outline: none;
+    border-color: #800d2b;
+}
+form input::placeholder,
+form textarea::placeholder {
+    color: #999;
+}
+/* FORMULARIO DE SOLICITUDES */
+#solicitudes .caja-solicitud {
+    max-width: 950px;
+    margin: 0 auto 25px;
+    padding: 30px;
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(128, 13, 43, 0.08);
+}
+/* Encabezado del formulario */
+#solicitudes .encabezado-solicitud {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #e5e5e5;
+}
+#solicitudes .encabezado-solicitud h2 {
+    font-size: 24px;
+    color: #800d2b;
+    margin: 0 0 6px;
+}
+#solicitudes .encabezado-solicitud p {
+    font-size: 13px;
+    color: #777;
+    margin: 0;
+}
+/* Imagen del encabezado */
+#solicitudes .icono-solicitud {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    background-color: #f5e5ea;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#solicitudes .icono-solicitud img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+/* Subtítulos del formulario */
+#solicitudes .subtitulo-solicitud {
+    font-size: 15px;
+    color: #800d2b;
+    background-color: #faf1f4;
+    padding: 12px 15px;
+    border-left: 4px solid #800d2b;
+    border-radius: 4px;
+    margin: 25px 0 20px;
+}
+/* Distribución de los campos */
+#solicitudes .campos-solicitud {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+#solicitudes .campo-solicitud {
+    min-width: 0;
+}
+/* Campos que ocupan ambas columnas */
+#solicitudes .campo-completo {
+    grid-column: 1 / -1;
+}
+/* Etiquetas */
+#solicitudes .campo-solicitud label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    color: #444;
+    margin: 0 0 9px;
+}
+/* Entradas de información */
+#solicitudes input,
+#solicitudes select,
+#solicitudes textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dcdcdc;
+    border-radius: 7px;
+    font-size: 13px;
+    font-family: Arial, sans-serif;
+    background-color: #fcfcfd;
+    color: #333;
+    outline: none;
+}
+/* Al seleccionar un campo */
+#solicitudes input:focus,
+#solicitudes select:focus,
+#solicitudes textarea:focus {
+    border-color: #800d2b;
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(128, 13, 43, 0.08);
+}
+/* Campos desplegables */
+#solicitudes select {
+    cursor: pointer;
+}
+/* Campos de texto largos */
+#solicitudes textarea {
+    resize: vertical;
+    min-height: 85px;
+    line-height: 1.5;
+}
+#solicitudes input::placeholder,
+#solicitudes textarea::placeholder {
+    color: #999;
+}
+/* Aviso de aprobación */
+#solicitudes .aviso-solicitud {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+    padding: 12px 15px;
+    background-color: #faf1f4;
+    border: 1px solid #ead5dc;
+    border-radius: 7px;
+    color: #800d2b;
+}
+#solicitudes .aviso-solicitud span {
+    font-size: 24px;
+}
+#solicitudes .aviso-solicitud p {
+    font-size: 12px;
+    margin: 0;
+    line-height: 1.5;
+}
+/* Contenedor de los botones */
+#solicitudes .botones-solicitud {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+/* Estilos generales de los botones */
+#solicitudes .botones-solicitud button {
+    width: auto;
+    padding: 12px 22px;
+    margin: 0;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+/* Botón para limpiar */
+#solicitudes .boton-limpiar {
+    background-color: white;
+    color: #800d2b;
+    border: 1px solid #800d2b;
+}
+#solicitudes .boton-limpiar:hover {
+    background-color: #f5e5ea;
+}
+/* Botón para solicitar */
+#solicitudes .boton-solicitar {
+    background-color: #800d2b;
+    color: white;
+    border: 1px solid #800d2b;
+}
+#solicitudes .boton-solicitar:hover {
+    background-color: #a7334c;
+}
+/* Adaptación para celulares */
+@media (max-width: 750px) {
+    #solicitudes .caja-solicitud {
+        padding: 18px;
+    }
+    #solicitudes .campos-solicitud {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    #solicitudes .botones-solicitud {
+        flex-direction: column;
+    }
+    #solicitudes .botones-solicitud button {
+        width: 100%;
+    }
+    #solicitudes .encabezado-solicitud h2 {
+        font-size: 21px;
+    }
+}
+/* reportes de incidenciAS */
+
+/* Tarjetas del resumen */
+#reportes .resumen-incidencias {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+#reportes .tarjeta-incidencia {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-height: 110px;
+}
+#reportes .tarjeta-incidencia p {
+    margin: 0;
+    font-size: 13px;
+    color: #555;
+}
+#reportes .tarjeta-incidencia h2 {
+    font-size: 28px;
+    color: #800d2b;
+    margin: 7px 0;
+}
+#reportes .tarjeta-incidencia small {
+    color: #777;
+    font-size: 11px;
+}
+/* Círculos de los iconos */
+#reportes .circulo-reporte,
+#reportes .circulo-pendiente,
+#reportes .circulo-resuelto {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+#reportes .circulo-reporte {
+    background-color: #f5e5ea;
+}
+#reportes .circulo-pendiente {
+    background-color: #fff0d6;
+}
+#reportes .circulo-resuelto {
+    background-color: #e1f5e9;
+}
+#reportes .tarjeta-incidencia img {
+    width: 27px;
+    height: 27px;
+    object-fit: contain;
+}
+/* Cuadro principal del formulario */
+#reportes .caja-reporte {
+    padding: 28px;
+    border-radius: 12px;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 4px 15px rgba(128, 13, 43, 0.08);
+}
+/* Encabezado del reporte */
+#reportes .encabezado-reporte {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #e5e5e5;
+}
+#reportes .icono-reporte {
+    width: 55px;
+    height: 55px;
+    background-color: #f5e5ea;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+#reportes .icono-reporte img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+#reportes .encabezado-reporte h2 {
+    color: #800d2b;
+    font-size: 23px;
+    margin: 0 0 7px;
+}
+#reportes .encabezado-reporte p {
+    color: #777;
+    font-size: 13px;
+    margin: 0;
+}
+/* Subtítulos */
+#reportes .subtitulo-reporte {
+    background-color: #faf1f4;
+    color: #800d2b;
+    font-size: 15px;
+    padding: 12px 15px;
+    border-left: 4px solid #800d2b;
+    border-radius: 5px;
+    margin: 25px 0 20px;
+}
+/* Distribución de campos */
+#reportes .campos-reporte {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+#reportes .campo-reporte {
+    min-width: 0;
+}
+#reportes .campo-reporte-completo {
+    grid-column: 1 / -1;
+}
+#reportes .campo-reporte label {
+    display: block;
+    color: #444;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 0 0 9px;
+}
+/* Entradas del formulario */
+#reportes input:not([type="radio"]):not([type="file"]),
+#reportes select,
+#reportes textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dcdcdc;
+    border-radius: 7px;
+    background-color: #fcfcfd;
+    color: #333;
+    font-size: 13px;
+    font-family: Arial, sans-serif;
+}
+#reportes input:focus,
+#reportes select:focus,
+#reportes textarea:focus {
+    outline: none;
+    border-color: #800d2b;
+    box-shadow: 0 0 0 3px rgba(128, 13, 43, 0.08);
+}
+#reportes textarea {
+    resize: vertical;
+    line-height: 1.6;
+    min-height: 100px;
+}
+/* Momento de inspección */
+#reportes .momento-inspeccion {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+#reportes .momento-inspeccion label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 15px;
+    background-color: #fcf7f9;
+    border: 1px solid #ead5dc;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: normal;
+    cursor: pointer;
+    margin: 0;
+}
+#reportes .momento-inspeccion input {
+    width: auto;
+    margin: 0;
+    accent-color: #800d2b;
+}
+/* Zona para adjuntar fotografías */
+#reportes .zona-evidencia {
+    background-color: #fcf7f9;
+    border: 2px dashed #c58a9c;
+    border-radius: 8px;
+    padding: 25px;
+    text-align: center;
+}
+#reportes .icono-evidencia img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+#reportes .zona-evidencia h3 {
+    color: #800d2b;
+    font-size: 17px;
+    margin: 10px 0;
+}
+#reportes .zona-evidencia p {
+    font-size: 13px;
+    color: #777;
+}
+#reportes .zona-evidencia input[type="file"] {
+    width: 100%;
+    max-width: 350px;
+    margin: 15px auto;
+    padding: 0;
+    font-size: 12px;
+    border: none;
+    background-color: transparent;
+}
+#reportes .zona-evidencia input::file-selector-button {
+    background-color: #800d2b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+#reportes .zona-evidencia input::file-selector-button:hover {
+    background-color: #a7334c;
+}
+#reportes .zona-evidencia small {
+    display: block;
+    font-size: 11px;
+    color: #888;
+}
+/* Aviso de auditoría */
+#reportes .aviso-reporte {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    margin-top: 25px;
+    background-color: #fff5df;
+    border: 1px solid #f0dfb9;
+    border-radius: 6px;
+    color: #94620e;
+}
+#reportes .aviso-reporte span {
+    font-size: 25px;
+}
+#reportes .aviso-reporte p {
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+}
+/* Botones del formulario */
+#reportes .botones-reporte {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+#reportes .botones-reporte button {
+    width: auto;
+    padding: 12px 22px;
+    margin: 0;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+#reportes .btn-limpiar-reporte {
+    background-color: white;
+    color: #800d2b;
+    border: 1px solid #800d2b;
+}
+#reportes .btn-limpiar-reporte:hover {
+    background-color: #f5e5ea;
+}
+#reportes .btn-enviar-reporte {
+    background-color: #800d2b;
+    color: white;
+    border: 1px solid #800d2b;
+}
+#reportes .btn-enviar-reporte:hover {
+    background-color: #a7334c;
+}
+/* Historial de reportes */
+#reportes .historial-reportes {
+    margin-top: 25px;
+    padding: 22px;
+    border-radius: 10px;
+}
+#reportes .encabezado-historial {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+#reportes .encabezado-historial h2 {
+    margin: 0 0 7px;
+    font-size: 18px;
+}
+#reportes .encabezado-historial p {
+    margin: 0;
+    color: #777;
+    font-size: 13px;
+}
+#reportes .encabezado-historial select {
+    width: 180px;
+}
+#reportes .historial-reportes table {
+    min-width: 650px;
+}
+#reportes .historial-reportes th {
+    background-color: #f5f1f3;
+    color: #800d2b;
+}
+/* Estados de los reportes */
+#reportes .estado-pendiente {
+    background-color: #fff0d6;
+    color: #94620e;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 11px;
+}
+#reportes .estado-revision {
+    background-color: #e6f0fb;
+    color: #345b91;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 11px;
+}
+#reportes .estado-resuelto {
+    background-color: #e1f5e9;
+    color: #14723d;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 11px;
+}
+/* Adaptación para pantallas pequeñas */
+@media (max-width: 1050px) {
+    #reportes .resumen-incidencias {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 750px) {
+    #reportes .resumen-incidencias {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    #reportes .campos-reporte {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    #reportes .caja-reporte {
+        padding: 18px;
+    }
+    #reportes .botones-reporte {
+        flex-direction: column;
+    }
+    #reportes .botones-reporte button {
+        width: 100%;
+    }
+    #reportes .encabezado-historial {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    #reportes .encabezado-historial select {
+       width: 100%;
+    }
+
+}
+/* CALENDARIO DE LABORATORIOS */
+#calendario .calendario {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 4px 15px rgba(128, 13, 43, 0.06);
+}
+/* Encabezado */
+#calendario .encabezado-calendario {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e5e5e5;
+}
+#calendario .encabezado-calendario h2 {
+    color: #800d2b;
+    font-size: 22px;
+    margin: 0 0 8px;
+}
+#calendario .encabezado-calendario p {
+    color: #777;
+    font-size: 13px;
+    margin: 0;
+}
+#calendario .encabezado-calendario img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+/* Configuración de colores */
+#calendario-reservas {
+    width: 100%;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    --fc-border-color: #e0e3e9;
+    --fc-page-bg-color: #ffffff;
+    --fc-today-bg-color: #fcf1f5;
+    --fc-button-bg-color: #800d2b;
+    --fc-button-border-color: #800d2b;
+    --fc-button-hover-bg-color: #a7334c;
+    --fc-button-hover-border-color: #a7334c;
+    --fc-button-active-bg-color: #600920;
+    --fc-button-active-border-color: #600920;
+    --fc-button-text-color: #ffffff;
+}
+/* Evitar conflictos con las tablas anteriores */
+:host ::ng-deep #calendario-reservas table {
+    min-width: 0;
+    margin: 0;
+}
+:host ::ng-deep #calendario-reservas th,
+:host ::ng-deep #calendario-reservas td {
+    padding: 0;
+    height: auto;
+    background-color: transparent;
+}
+/* Título de la semana */
+:host ::ng-deep #calendario-reservas .fc-toolbar-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #800d2b;
+}
+/* Botones de navegación */
+:host ::ng-deep #calendario-reservas .fc-button {
+    font-size: 12px;
+    border-radius: 5px;
+    padding: 8px 12px;
+    box-shadow: none;
+}
+/* Encabezado de los días */
+:host ::ng-deep #calendario-reservas .fc-col-header-cell {
+    background-color: #f8f4f6;
+}
+:host ::ng-deep #calendario-reservas .fc-col-header-cell-cushion {
+    padding: 12px 5px;
+    color: #800d2b;
+    font-weight: bold;
+    text-decoration: none;
+}
+/* Horarios */
+:host ::ng-deep #calendario-reservas .fc-timegrid-slot {
+    height: 28px;
+}
+:host ::ng-deep #calendario-reservas .fc-timegrid-slot-label-cushion {
+    color: #777;
+    font-size: 11px;
+    padding: 5px;
+}
+
+/* Indicador de la hora actual */
+:host ::ng-deep #calendario-reservas .fc-timegrid-now-indicator-line {
+    border-color: #800d2b;
+}
+
+:host ::ng-deep #calendario-reservas .fc-timegrid-now-indicator-arrow {
+    border-top-color: #800d2b;
+    border-bottom-color: #800d2b;
+}
+
+/* Preparación para los futuros bloques de reservas */
+:host ::ng-deep #calendario-reservas .fc-event {
+    border-radius: 5px;
+    border-width: 0 0 0 3px;
+    padding: 4px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+:host ::ng-deep #calendario-reservas .fc-event-title {
+    font-weight: bold;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 750px) {
+
+    #calendario .calendario {
+        padding: 15px;
+        overflow-x: auto;
+    }
+
+    #calendario-reservas {
+        min-width: 550px;
+    }
+
+    :host ::ng-deep #calendario-reservas .fc-toolbar-title {
+        font-size: 14px;
+    }
+
+    :host ::ng-deep #calendario-reservas .fc-button {
+        font-size: 11px;
+        padding: 6px 9px;
+    }
+
+}
+
+.menu h2 { font-size: 17px; }

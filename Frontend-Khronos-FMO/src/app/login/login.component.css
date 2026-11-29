@@ -1,0 +1,201 @@
+/* estilos generales del componente */
+:host {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background-color: #f5f6f8;
+    color: #222;
+}
+/* cuadro principal */
+.cuadro-principal {
+    width: 100%;
+    max-width: 600px;
+    padding: 30px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.801);
+}
+/* contenedor del login */
+.contenedor-login {
+    width: 100%;
+    max-width: 450px;
+    margin: auto;
+}
+/* encabezado con escudo */
+.encabezado-principal {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 25px;
+    min-height: 80px;
+}
+/* imagen del escudo */
+.imagen-login {
+    position: absolute;
+    left: -60px;
+    top: -25px;
+    width: 125px;
+}
+.imagen-login img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+}
+/* información del encabezado */
+.encabezado-login {
+    text-align: center;
+}
+.bienvenida {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+.titulo-login {
+    font-size: 27px;
+    font-weight: bold;
+    margin: 0;
+}
+/* imagen de la manito */
+.icono-login {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+/* nombre del sistema */
+.encabezado-login h1 {
+    color: #800d2b;
+    font-size: 32px;
+    margin: 10px 0 15px;
+}
+.encabezado-login p {
+    color: #666;
+    font-size: 12px;
+    margin: 5px 0;
+}
+/* cuadro del formulario */
+.formulario-login {
+    background-color: white;
+    padding: 25px;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+.formulario-login h2 {
+    text-align: center;
+    font-size: 24px;
+    margin: 0;
+}
+/* descripción */
+.descripcion {
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+    margin: 15px 0 25px;
+}
+/* campos del formulario */
+.campo {
+    margin-bottom: 20px;
+}
+.campo label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+.campo input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    background-color: white;
+}
+.campo input:focus {
+    outline: none;
+    border-color: #800d2b;
+}
+/* recordarme y contraseña */
+.opciones {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    font-size: 12px;
+}
+.opciones label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #555;
+}
+.opciones a {
+    color: #800d2b;
+    text-decoration: none;
+}
+.opciones a:hover {
+    text-decoration: underline;
+}
+.opciones input {
+    accent-color: #800d2b;
+}
+/* botón para iniciar sesión */
+.boton-login {
+    width: 100%;
+    padding: 13px;
+    background-color: #800d2b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.boton-login:hover {
+    background-color: #a7334c;
+}
+/* pie de página */
+.pie-login {
+    text-align: center;
+    margin-top: 20px;
+}
+.pie-login p {
+    font-size: 11px;
+    color: #888;
+}
+/* adaptación para pantallas pequeñas */
+@media (max-width: 600px) {
+    .cuadro-principal {
+        padding: 20px 15px;
+    }
+    .encabezado-principal {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .imagen-login {
+        position: static;
+        width: 80px;
+    }
+    .contenedor-login {
+        width: 100%;
+    }
+    .formulario-login {
+        padding: 20px;
+    }
+    .titulo-login {
+        font-size: 24px;
+    }
+    .encabezado-login h1 {
+        font-size: 30px;
+    }
+    .opciones {
+        flex-wrap: wrap;
+    }
+}

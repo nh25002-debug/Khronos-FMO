@@ -1,0 +1,10 @@
+/* estilos generales de Khronos-FMO */
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f6f8;
+    color: #222;
+}

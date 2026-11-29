@@ -1,0 +1,39 @@
+@base = http://localhost:5080
+# Iniciar sesión primero. Usar cliente que conserve cookies (Postman).
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{"carnet":"REEMPLAZAR","contrasena":"REEMPLAZAR"}
+
+###
+GET {{base}}/api/auth/me
+
+###
+GET {{base}}/api/consultas/espacios-por-tipo
+
+###
+GET {{base}}/api/solicitudes?estado=pendiente
+
+### Crear como docente: sustituir identificadores por datos reales
+POST {{base}}/api/solicitudes
+Content-Type: application/json
+
+{"fecha":"2026-12-02","horaInicio":"09:00:00","horaFin":"10:00:00","idEspacio":1,"idMotivo":1,"idGrupo":1,"codigoAsignatura":"REEMPLAZAR"}
+
+### Aprobar como administrador encargado del espacio
+PUT {{base}}/api/solicitudes/1/decision
+Content-Type: application/json
+
+{"estado":"APROBADA"}
+
+###
+GET {{base}}/api/consultas/calendario?desde=2026-12-01&hasta=2026-12-07
+
+###
+POST {{base}}/api/reportes
+Content-Type: application/json
+
+{"idEspacio":1,"descripcion":"Equipo no enciende"}
+
+###
+POST {{base}}/api/auth/logout

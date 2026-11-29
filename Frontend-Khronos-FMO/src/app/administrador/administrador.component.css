@@ -1,0 +1,689 @@
+/* estilos generales del componente */
+:host {
+    display: block;
+    font-family: Arial, sans-serif;
+    background: #f5f6f8;
+    color: #222;
+    box-sizing: border-box;
+}   
+/* contenedor principal de la pagina */
+.pagina {
+    display: flex;
+    min-height: 100vh;
+}
+/* barra lateral del menu */
+.menu {
+    width: 235px;
+    flex-shrink: 0;
+    background: #800d2b;
+    color: white;
+    padding: 25px 15px;
+}
+/* titulo del menu */
+.menu h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 21px;
+    margin: 0;
+}
+/* subtitulo del menu */
+.menu p {
+    font-size: 12px;
+    margin-bottom: 30px;
+    color: #f1ced6;
+}
+/* enlaces de navegacion del menu */
+.menu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    text-decoration: none;
+    padding: 13px;
+    border-radius: 5px;
+    margin-bottom: 6px;
+}
+/* estado activo y al pasar el cursor en enlaces del menu */
+.menu a:hover,
+.menu a.activo {
+    background: #a7334c;
+}
+/* iconos del menu */
+.icono-menu {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+/* area principal de contenido */
+.contenido {
+    flex: 1;
+    min-width: 0;
+    padding: 28px;
+}
+/* encabezado superior del contenido */
+.encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+/* titulo principal del encabezado */
+.encabezado h1 {
+    font-size: 28px;
+    margin: 0 0 6px;
+}
+/* descripcion del encabezado */
+.encabezado p {
+    margin: 0;
+    color: #666;
+}
+/* insignia del usuario conectado */
+.usuario {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    padding: 10px 14px;
+    border: 1px solid #e4e4e4;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+/* vistas ocultas por defecto */
+.vista {
+    display: none;
+}
+/* vista visible seleccionada */
+.vista.activa {
+    display: block;
+}
+/* contenedor tipo tarjeta blanca */
+.caja {
+    min-width: 0;
+    background: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 7px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+/* subtitulo dentro de las cajas */
+.caja h2 {
+    font-size: 18px;
+    margin: 0 0 16px;
+}
+/* cuadricula de tarjetas de resumen */
+.resumen {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+/* altura minima de cada tarjeta de resumen */
+.tarjeta-resumen {
+    min-height: 125px;
+}
+/* distribucion interna de la tarjeta */
+.contenido-tarjeta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+/* circulo contenedor del icono de resumen */
+.icono-tarjeta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #faf1f4;
+    flex-shrink: 0;
+}
+/* imagen del icono de resumen */
+.icono-resumen {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+/* contenedor de texto de la tarjeta */
+.texto-tarjeta {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+/* etiqueta descriptiva de la tarjeta */
+.texto-tarjeta p {
+    color: #555;
+    font-size: 13px;
+    margin: 0;
+}
+/* cifra principal de la tarjeta de resumen */
+.tarjeta-resumen h2 {
+    font-size: 30px;
+    color: #800d2b;
+    margin: 12px 0 6px;
+}
+/* texto secundario de la tarjeta de resumen */
+.tarjeta-resumen small {
+    color: #777;
+    font-size: 12px;
+}
+/* cabecera superior de cada seccion */
+.titulo-seccion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+/* titulo de seccion sin margen inferior */
+.titulo-seccion h2 {
+    margin: 0;
+}
+/* contenedor con desplazamiento horizontal para tablas */
+.tabla-contenedor {
+    overflow-x: auto;
+}
+/* estilos generales de tabla */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 650px;
+}
+/* celdas de encabezado y datos de tabla */
+th,
+td {
+    text-align: left;
+    padding: 13px 10px;
+    border-bottom: 1px solid #e7e7e7;
+    font-size: 13px;
+}
+/* fondo y color de encabezados de tabla */
+th {
+    background: #f6f7f9;
+    color: #555;
+}
+/* mensaje informativo centrado */
+.mensaje {
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+    padding: 20px 10px;
+}
+/* texto de nota aclaratoria */
+.nota {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0 0 15px;
+}
+/* estilo base de los botones */
+.boton {
+    font-family: inherit;
+    padding: 8px 12px;
+    border-radius: 5px;
+    border: none;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+/* boton de accion principal */
+.principal {
+    background: #800d2b;
+    color: white;
+}
+/* boton de aprobacion */
+.aprobar {
+    background: #18804a;
+    color: white;
+}
+/* boton de rechazo */
+.rechazar {
+    background: #b52c3c;
+    color: white;
+}
+/* boton secundario para ver detalles */
+.ver {
+    background: #f2e4e9;
+    color: #800d2b;
+}
+/* efecto al pasar el cursor sobre botones habilitados */
+.boton:hover:not(:disabled) {
+    opacity: .85;
+}
+/* apariencia de botones deshabilitados */
+.boton:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+/* insignia de estado */
+.etiqueta {
+    display: inline-block;
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+/* estado pendiente */
+.pendiente {
+    background: #fff0d1;
+    color: #94620e;
+}
+/* estado disponible */
+.disponible {
+    background: #e1f5e9;
+    color: #14723d;
+}
+/* estado ocupado */
+.ocupado {
+    background: #fde5e8;
+    color: #a72e3e;
+}
+/* adaptacion de tarjetas para pantallas medianas */
+@media (max-width: 1200px) {
+    .resumen {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* GESTIÓN DE SOLICITUDES */
+
+.caja-solicitudes {
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.encabezado-solicitudes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e5e5e5;
+    margin-bottom: 20px;
+}
+
+.encabezado-solicitudes h2 {
+    color: #800d2b;
+    font-size: 22px;
+    margin: 0 0 8px;
+}
+
+.encabezado-solicitudes p {
+    font-size: 13px;
+    color: #777;
+    margin: 0;
+}
+
+.encabezado-solicitudes img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+/* Filtros */
+
+.filtros-solicitudes {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.filtros-solicitudes label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #555;
+}
+
+.filtros-solicitudes select {
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background-color: white;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* Tabla */
+
+.tabla-solicitudes {
+    width: 100%;
+    min-width: 800px;
+    border-collapse: collapse;
+}
+
+.tabla-solicitudes th {
+    background-color: #faf1f4;
+    color: #800d2b;
+    padding: 15px 10px;
+}
+
+.tabla-solicitudes td {
+    padding: 15px 10px;
+    border-bottom: 1px solid #eee;
+}
+
+/* Botones de acciones */
+
+.acciones-solicitud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.btn-aceptar,
+.btn-rechazar,
+.btn-detalles,
+.btn-cancelar {
+    padding: 9px 13px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background-color 0.2s;
+}
+
+.btn-aceptar {
+    background-color: #18804a;
+    color: white;
+}
+
+.btn-aceptar:hover {
+    background-color: #12683b;
+}
+
+.btn-rechazar {
+    background-color: #b52c3c;
+    color: white;
+}
+
+.btn-rechazar:hover {
+    background-color: #942332;
+}
+
+.btn-rechazar:disabled {
+    background-color: #bbb;
+    cursor: not-allowed;
+}
+
+.btn-detalles {
+    background-color: #f5e5ea;
+    color: #800d2b;
+}
+
+.btn-detalles:hover {
+    background-color: #ead0d9;
+}
+
+.btn-cancelar {
+    background-color: white;
+    color: #800d2b;
+    border-color: #800d2b;
+}
+
+.btn-cancelar:hover {
+    background-color: #faf1f4;
+}
+
+/* Estados de solicitudes */
+
+.estado-solicitud {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.estado-pendiente {
+    background-color: #fff0d1;
+    color: #94620e;
+}
+
+.estado-aprobada {
+    background-color: #e1f5e9;
+    color: #14723d;
+}
+
+.estado-rechazada {
+    background-color: #fde5e8;
+    color: #b52c3c;
+}
+
+/* Tabla vacía */
+
+.sin-solicitudes {
+    text-align: center;
+    padding: 40px 15px !important;
+}
+
+.sin-solicitudes img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    opacity: 0.5;
+}
+
+.sin-solicitudes p {
+    font-weight: bold;
+    color: #666;
+    margin: 12px 0 5px;
+}
+
+.sin-solicitudes small {
+    color: #999;
+}
+
+.aviso-solicitudes {
+    font-size: 13px;
+    color: #800d2b;
+}
+
+/* VENTANAS MODALES */
+
+.fondo-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal-solicitud {
+    background-color: white;
+    width: 100%;
+    max-width: 570px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+    animation: aparecer-modal 0.2s ease;
+}
+
+@keyframes aparecer-modal {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Encabezado de la ventana */
+
+.encabezado-modal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 15px;
+}
+
+.encabezado-modal h2 {
+    color: #800d2b;
+    font-size: 21px;
+    margin: 0;
+}
+
+.cerrar-modal {
+    background-color: transparent;
+    border: none;
+    font-size: 28px;
+    color: #888;
+    cursor: pointer;
+}
+
+.cerrar-modal:hover {
+    color: #800d2b;
+}
+
+.modal-solicitud > p {
+    color: #666;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Información de la reserva */
+
+.informacion-solicitud {
+    padding: 15px;
+    background-color: #f5f6f8;
+    border-radius: 6px;
+    margin: 18px 0;
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* Motivo del rechazo */
+
+.campo-rechazo label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.campo-rechazo textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    resize: vertical;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+.campo-rechazo textarea:focus {
+    outline: none;
+    border-color: #800d2b;
+    box-shadow: 0 0 0 3px rgba(128, 13, 43, 0.08);
+}
+
+.campo-rechazo small {
+    display: block;
+    text-align: right;
+    font-size: 11px;
+    color: #888;
+    margin-top: 5px;
+}
+
+.aviso-rechazo {
+    background-color: #faf1f4;
+    color: #800d2b;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Botones de las ventanas */
+
+.botones-modal {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+/* Ventana de detalles */
+
+.detalles-solicitud {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.detalles-solicitud > div {
+    background-color: #f5f6f8;
+    border-radius: 6px;
+    padding: 12px;
+    overflow-wrap: anywhere;
+}
+
+.detalles-solicitud small {
+    color: #777;
+    font-size: 12px;
+}
+
+.detalles-solicitud p {
+    font-size: 14px;
+    color: #333;
+    margin: 8px 0 0;
+    line-height: 1.5;
+}
+
+.detalle-completo {
+    grid-column: 1 / -1;
+}
+
+.detalles-solicitud .motivo-rechazado {
+    background-color: #fde5e8;
+    border-left: 4px solid #b52c3c;
+}
+
+.motivo-rechazado p {
+    color: #b52c3c;
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 650px) {
+
+    .modal-solicitud {
+        padding: 18px;
+    }
+
+    .detalles-solicitud {
+        grid-template-columns: 1fr;
+    }
+
+    .botones-modal {
+        flex-direction: column;
+    }
+
+    .botones-modal button {
+        width: 100%;
+    }
+
+}
+
+.editor-api{position:fixed;inset:0;background:#0008;z-index:1000;display:flex;align-items:center;justify-content:center;padding:1rem}.editor-api>.caja{width:min(520px,100%);max-height:90vh;overflow:auto}.editor-api label{display:block;margin:.6rem 0}.editor-api input,.editor-api select{display:block;width:100%;padding:.5rem;border:1px solid #bbb;border-radius:5px}.tabla-contenedor button{margin:3px}

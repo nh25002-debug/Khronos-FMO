@@ -1,0 +1,69 @@
+<!-- cuadro principal -->
+<div class="cuadro-principal">
+    <div class="contenedor-login">
+        <!-- encabezado con escudo -->
+        <div class="encabezado-principal">
+            <!-- escudo de la UES -->
+            <div class="imagen-login">
+                <img src="img/UES-LOGO.png" alt="Escudo de la UES">
+            </div>
+            <!-- bienvenida -->
+            <div class="encabezado-login">
+                <div class="bienvenida">
+                    <h2 class="titulo-login">¡Bienvenido!</h2>
+                    <img src="img/saludo.png"
+                         class="icono-login"
+                         alt="Saludo">
+                </div>
+                <h1>Khrónos-FMO</h1>
+                <p>Universidad de El Salvador</p>
+                <p>Facultad Multidisciplinaria Oriental</p>
+            </div>
+        </div>
+        <!-- Formulario de inicio de sesion -->
+        <div class="formulario-login">
+            <h2>Iniciar sesión</h2>
+            <p class="descripcion">
+                Ingresa tus datos para acceder al sistema
+            </p>
+            <form (submit)="entrar($event)">
+                <!-- correo electronico -->
+                <div class="campo">
+                    <label for="correo">
+                        Carnet
+                    </label>
+                    <input
+                        type="text"
+                        id="correo"
+                        name="carnet"
+                        placeholder="Ej. ADM004"
+                        autocomplete="username"
+                        required>
+                </div>
+                <!-- contraseña -->
+                <div class="campo">
+                    <label for="contrasena">
+                        Contraseña
+                    </label>
+                    <input
+                        type="password"
+                        id="contrasena"
+                        name="contrasena"
+                        placeholder="Ingresa tu contraseña"
+                        autocomplete="current-password"
+                        required>
+                </div>
+                <!-- cpciones del formulario -->
+                
+                <!-- Boton -->
+                <button type="submit" class="boton-login" [disabled]="ocupado">
+                    Iniciar sesión
+                </button>
+            <p role="alert">{{ mensaje }}</p></form>
+        </div>
+        <!-- pie de pagina -->
+        <div class="pie-login">
+            <p>© 2026 Khrónos-FMO - Universidad de El Salvador</p>
+        </div>
+    </div>
+</div>
