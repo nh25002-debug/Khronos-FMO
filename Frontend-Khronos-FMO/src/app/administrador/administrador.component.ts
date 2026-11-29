@@ -40,7 +40,7 @@ export class AdministradorComponent implements OnInit {
   titulos: Record<Vista, string> = {
     inicio: 'Panel del administrador',
     solicitudes: 'Solicitudes',
-    laboratorios: 'Laboratorios',
+    laboratorios: 'Espacios académicos',
     usuarios: 'Usuarios',
     reportes: 'Reportes de incidencias',
     historial: 'Historial de actividades', horarios:'Horarios ordinarios'

@@ -5,7 +5,7 @@
     <nav>
       <a href="#inicio" (click)="mostrarVista('inicio', $event)" [class.activo]="vistaActual === 'inicio'" [attr.aria-current]="vistaActual === 'inicio' ? 'page' : null"><img src="img/hogar.png" class="icono-menu" alt=""> Inicio</a>
       <a href="#solicitudes" (click)="mostrarVista('solicitudes', $event)" [class.activo]="vistaActual === 'solicitudes'" [attr.aria-current]="vistaActual === 'solicitudes' ? 'page' : null"><img src="img/sugerencia.png" class="icono-menu" alt=""> Solicitudes</a>
-      <a href="#laboratorios" (click)="mostrarVista('laboratorios', $event)" [class.activo]="vistaActual === 'laboratorios'" [attr.aria-current]="vistaActual === 'laboratorios' ? 'page' : null"><img src="img/dispositivos.png" class="icono-menu" alt=""> Laboratorios</a>
+      <a href="#laboratorios" (click)="mostrarVista('laboratorios', $event)" [class.activo]="vistaActual === 'laboratorios'" [attr.aria-current]="vistaActual === 'laboratorios' ? 'page' : null"><img src="img/dispositivos.png" class="icono-menu" alt=""> Espacios académicos</a>
       <a href="#usuarios" (click)="mostrarVista('usuarios', $event)" [class.activo]="vistaActual === 'usuarios'" [attr.aria-current]="vistaActual === 'usuarios' ? 'page' : null"><img src="img/usuarios-alt.png" class="icono-menu" alt=""> Usuarios</a>
       <a href="#reportes" (click)="mostrarVista('reportes', $event)" [class.activo]="vistaActual === 'reportes'" [attr.aria-current]="vistaActual === 'reportes' ? 'page' : null"><img src="img/reporte.png" class="icono-menu" alt=""> Reportes de incidencias</a>
       <a href="#historial" (click)="mostrarVista('historial', $event)" [class.activo]="vistaActual === 'historial'" [attr.aria-current]="vistaActual === 'historial' ? 'page' : null"><img src="img/reloj-historial.png" class="icono-menu" alt=""> Historial</a>
@@ -21,7 +21,7 @@
     <p role="alert" class="mensaje">{{ error }}</p>
     <section class="vista" id="inicio" [class.activa]="vistaActual === 'inicio'">
       <div class="resumen">
-        <div class="caja tarjeta-resumen"><div class="contenido-tarjeta"><div class="icono-tarjeta"><img src="img/laboratorios.png" alt="" class="icono-resumen"></div><div class="texto-tarjeta"><p>Laboratorios</p><h2>{{ resumen.laboratorios }}</h2><small>Espacios registrados</small></div></div></div>
+        <div class="caja tarjeta-resumen"><div class="contenido-tarjeta"><div class="icono-tarjeta"><img src="img/laboratorios.png" alt="" class="icono-resumen"></div><div class="texto-tarjeta"><p>Espacios académicos</p><h2>{{ resumen.laboratorios }}</h2><small>Espacios registrados</small></div></div></div>
         <div class="caja tarjeta-resumen"><div class="contenido-tarjeta"><div class="icono-tarjeta"><img src="img/reservas.png" alt="" class="icono-resumen"></div><div class="texto-tarjeta"><p>Reservas</p><h2>{{ resumen.reservas }}</h2><small>Total de solicitudes</small></div></div></div>
         <div class="caja tarjeta-resumen"><div class="contenido-tarjeta"><div class="icono-tarjeta"><img src="img/pendientes.png" alt="" class="icono-resumen"></div><div class="texto-tarjeta"><p>Pendientes</p><h2>{{ resumen.pendientes }}</h2><small>Solicitudes por revisar</small></div></div></div>
         <div class="caja tarjeta-resumen"><div class="contenido-tarjeta"><div class="icono-tarjeta"><img src="img/aporbadas.png" alt="" class="icono-resumen"></div><div class="texto-tarjeta"><p>Aprobadas</p><h2>{{ resumen.aprobadas }}</h2><small>Reservas confirmadas</small></div></div></div>
@@ -69,7 +69,7 @@
             <thead>
                 <tr>
                     <th>Solicitante</th>
-                    <th>Laboratorio</th>
+                    <th>Espacio académico</th>
                     <th>Fecha</th>
                     <th>Horario</th>
                     <th>Estado</th>
@@ -191,7 +191,7 @@
 
                 <br>
 
-                <strong>Laboratorio:</strong>
+                <strong>Espacio académico:</strong>
                 {{ solicitudSeleccionada.laboratorio }}
 
             </div>
@@ -283,7 +283,7 @@
 
                 <br>
 
-                <strong>Laboratorio:</strong>
+                <strong>Espacio académico:</strong>
                 {{ solicitudSeleccionada.laboratorio }}
 
                 <br>
@@ -353,7 +353,7 @@
                     <p>{{ solicitudSeleccionada.docente }}</p>
                 </div>
                 <div>
-                    <small>Laboratorio</small>
+                    <small>Espacio académico</small>
                     <p>{{ solicitudSeleccionada.laboratorio }}</p>
                 </div>
                 <div>
@@ -413,8 +413,8 @@
     </section>
     <section class="vista" id="laboratorios" [class.activa]="vistaActual === 'laboratorios'">
       <div class="caja">
-        <div class="titulo-seccion"><h2>Laboratorios</h2><button type="button" class="boton principal" (click)="abrirEditor('espacio')">+ Agregar</button></div>
-        <div class="tabla-contenedor"><table><thead><tr><th>Laboratorio</th><th>Tipo</th><th>Capacidad</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>@for (x of espacios; track x.idEspacio) {<tr><td>{{x.nombreEspacio}}</td><td>{{nombreTipo(x.idEspacio)}}</td><td>{{x.capacidad}}</td><td>{{x.estado}}</td><td><button class="boton" (click)="abrirEditor('espacio',x)">Editar</button> <button class="boton" [disabled]="ocupado" (click)="eliminar('espacios/'+x.idEspacio)">Eliminar</button><form (submit)="asignarCategoria($event,x.idEspacio)"><select name="idCategoria" required><option value="">Categoría</option>@for(c of categorias;track c.idCategoria){<option [value]="c.idCategoria">{{c.nombre}}</option>}</select><select name="categoria" required><option value="">Tipo</option>@for(t of tipos;track t.id){<option [value]="t.id">{{t.nombre}}</option>}</select><button class="boton" [disabled]="ocupado">Asignar</button></form>@for(c of asociaciones;track c.idCategoriaEspacio){@if(c.idEspacio===x.idEspacio){<button class="boton" [disabled]="ocupado" (click)="eliminar('categoria-espacio/'+c.idCategoriaEspacio)">Quitar {{c.categoria}}</button>}}</td></tr>} @empty {<tr><td colspan="5">Sin espacios registrados</td></tr>}</tbody></table></div>
+        <div class="titulo-seccion"><h2>Espacios académicos</h2><button type="button" class="boton principal" (click)="abrirEditor('espacio')">+ Agregar</button></div>
+        <div class="tabla-contenedor"><table><thead><tr><th>Espacio académico</th><th>Tipo</th><th>Capacidad</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>@for (x of espacios; track x.idEspacio) {<tr><td>{{x.nombreEspacio}}</td><td>{{nombreTipo(x.idEspacio)}}</td><td>{{x.capacidad}}</td><td>{{x.estado}}</td><td><button class="boton" (click)="abrirEditor('espacio',x)">Editar</button> <button class="boton" [disabled]="ocupado" (click)="eliminar('espacios/'+x.idEspacio)">Eliminar</button><form (submit)="asignarCategoria($event,x.idEspacio)"><select name="idCategoria" required><option value="">Categoría</option>@for(c of categorias;track c.idCategoria){<option [value]="c.idCategoria">{{c.nombre}}</option>}</select><select name="categoria" required><option value="">Tipo</option>@for(t of tipos;track t.id){<option [value]="t.id">{{t.nombre}}</option>}</select><button class="boton" [disabled]="ocupado">Asignar</button></form>@for(c of asociaciones;track c.idCategoriaEspacio){@if(c.idEspacio===x.idEspacio){<button class="boton" [disabled]="ocupado" (click)="eliminar('categoria-espacio/'+c.idCategoriaEspacio)">Quitar {{c.categoria}}</button>}}</td></tr>} @empty {<tr><td colspan="5">Sin espacios registrados</td></tr>}</tbody></table></div>
       </div>
     </section>
     <section class="vista" id="usuarios" [class.activa]="vistaActual === 'usuarios'">

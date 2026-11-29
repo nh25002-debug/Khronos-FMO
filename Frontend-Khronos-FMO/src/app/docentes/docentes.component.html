@@ -13,7 +13,7 @@
             </a>
             <a href="#laboratorios" (click)="mostrarVista('laboratorios', $event)" [class.activo]="vistaActual === 'laboratorios'" [attr.aria-current]="vistaActual === 'laboratorios' ? 'page' : null">
                 <img src="img/dispositivos.png" class="icono-menu" alt="">
-                Laboratorios
+                Espacios académicos
             </a>
             <a href="#calendario" (click)="mostrarVista('calendario', $event)" [class.activo]="vistaActual === 'calendario'" [attr.aria-current]="vistaActual === 'calendario' ? 'page' : null">
                 <img src="img/dias-del-calendario.png" class="icono-menu" alt="">
@@ -95,12 +95,12 @@
                 </div>
             </section>
         </section>
-        <!-- seccion de los laboratorios-->
+        <!-- Espacios académicos disponibles -->
         <section class="vista" id="laboratorios" [class.activa]="vistaActual === 'laboratorios'">
             <div class="caja laboratorios">
-                <h2>Laboratorios disponibles</h2>
+                <h2>Espacios académicos disponibles</h2>
                 <p>
-                    Aquí podrás consultar los laboratorios,
+                    Aquí podrás consultar los espacios académicos,
                     sus características y disponibilidad.
                 </p>
                 <div class="tabla-contenedor"><table><thead><tr><th>Espacio</th><th>Ubicación</th><th>Capacidad</th><th>Estado</th></tr></thead><tbody>@for(x of espaciosTodos;track x.id){<tr><td>{{x.nombre}}</td><td>{{x.ubicacion}}</td><td>{{x.capacidad}}</td><td>{{x.estado}}</td></tr>} @empty {<tr><td colspan="4">Sin espacios</td></tr>}</tbody></table></div>
@@ -111,7 +111,7 @@
                 <div class="caja calendario">
                     <div class="encabezado-calendario">
                         <div>
-                            <h2>Calendario de laboratorios</h2>
+                            <h2>Calendario de espacios académicos</h2>
                             <p>
                                 Consulta la disponibilidad y los horarios
                                 de los espacios académicos.
@@ -137,7 +137,7 @@
                     <table>
                         <thead>
                             <tr>
-                                <th>Laboratorio</th>
+                                <th>Espacio académico</th>
                                 <th>Fecha</th>
                                 <th>Hora de inicio</th>
                                 <th>Hora de fin</th>
@@ -190,10 +190,10 @@
                                 }
                             </select>
                         </div>
-                        <!-- Laboratorio específico -->
+                        <!-- Espacio académico -->
                         <div class="campo-solicitud">
                             <label for="laboratorio">
-                                Laboratorio o aula
+                                Espacio académico
                             </label>
                             <select id="laboratorio"
                                     name="laboratorio"
@@ -430,7 +430,7 @@
                 <h2>Reporte de incidencias</h2>
                 <p>
                     Registra cualquier daño o problema
-                    encontrado en los laboratorios y aulas.
+                    encontrado en los espacios académicos.
                 </p>
             </div>
         </div>
@@ -457,10 +457,10 @@
                                 }
                             </select>
                 </div>
-                <!-- Laboratorio específico -->
+                <!-- Espacio académico -->
                 <div class="campo-reporte">
                     <label for="laboratorio-reporte">
-                        Laboratorio o aula
+                        Espacio académico
                     </label>
 
                     <select id="laboratorio-reporte"
@@ -671,7 +671,7 @@
                     <tr>
                         <th>N.º Reporte</th>
                         <th>Fecha</th>
-                        <th>Laboratorio</th>
+                        <th>Espacio académico</th>
                         <th>Incidencia</th>
                         <th>Estado</th>
                         <th>Acciones</th>

@@ -6,7 +6,7 @@ type Vista='inicio'|'solicitudes'|'reservas'|'horarios'|'espacios'|'notificacion
 export class EstudianteComponent implements OnInit {
  private api=inject(ApiService);private cdr=inject(ChangeDetectorRef);
  vista:Vista='inicio';datos:any={estudiante:{},puedeReservar:false,grupos:[],horarios:[],reservas:[],espacios:[],motivos:[]}; solicitudes:any[]=[];notificaciones:any[]=[];error='';mensaje='';ocupado=false;
- menu:{id:Vista;titulo:string;icono:string}[]=[{id:'inicio',titulo:'Inicio',icono:'hogar.png'},{id:'solicitudes',titulo:'Solicitar reserva',icono:'sugerencia.png'},{id:'reservas',titulo:'Mis reservas',icono:'reservas.png'},{id:'horarios',titulo:'Horarios y reservas de grupo',icono:'dias-del-calendario.png'},{id:'espacios',titulo:'Espacios',icono:'laboratorios.png'},{id:'notificaciones',titulo:'Notificaciones',icono:'reporte.png'}];
+ menu:{id:Vista;titulo:string;icono:string}[]=[{id:'inicio',titulo:'Inicio',icono:'hogar.png'},{id:'solicitudes',titulo:'Solicitar reserva',icono:'sugerencia.png'},{id:'reservas',titulo:'Mis reservas',icono:'reservas.png'},{id:'horarios',titulo:'Horarios y reservas de grupo',icono:'dias-del-calendario.png'},{id:'espacios',titulo:'Espacios académicos',icono:'laboratorios.png'},{id:'notificaciones',titulo:'Notificaciones',icono:'reporte.png'}];
  formulario=this.nuevo();
  nuevo(){return {id:0,idGrupo:0,idEspacio:0,idMotivo:0,fecha:'',horaInicio:'07:00',horaFin:'08:00',tipoSolicitud:'Ordinaria',justificacion:''};}
  get titulo(){return this.menu.find(x=>x.id===this.vista)?.titulo??'Inicio';}

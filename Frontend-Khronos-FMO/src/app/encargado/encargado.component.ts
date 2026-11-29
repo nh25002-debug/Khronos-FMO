@@ -14,7 +14,7 @@ export class EncargadoComponent implements OnInit, OnDestroy {
  private api=inject(ApiService); private cdr=inject(ChangeDetectorRef);
  menu:{id:Vista;titulo:string;icono:string}[]=[
  {id:'inicio',titulo:'Inicio',icono:'hogar.png'}, {id:'solicitudes',titulo:'Solicitudes',icono:'sugerencia.png'},
- {id:'laboratorios',titulo:'Mis laboratorios',icono:'dispositivos.png'}, {id:'calendario',titulo:'Calendario',icono:'dias-del-calendario.png'},
+ {id:'laboratorios',titulo:'Mis espacios académicos',icono:'dispositivos.png'}, {id:'calendario',titulo:'Calendario',icono:'dias-del-calendario.png'},
  {id:'disponibilidad',titulo:'Disponibilidad',icono:'reloj-tres.png'}, {id:'bloqueos',titulo:'Bloqueos temporales',icono:'calendario-reloj.png'},
  {id:'mantenimiento',titulo:'Mantenimiento',icono:'laboratorios.png'}, {id:'recursos',titulo:'Recursos',icono:'computadora (1).png'},
  {id:'reportes',titulo:'Incidencias',icono:'reporte.png'}, {id:'historial',titulo:'Historial de reservas',icono:'reloj-historial.png'}];

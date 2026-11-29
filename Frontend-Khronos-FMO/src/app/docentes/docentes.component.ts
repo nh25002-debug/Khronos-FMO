@@ -5,7 +5,6 @@ import { ApiService } from '../api.service';
 import { Calendar } from '@fullcalendar/core';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import esLocale from '@fullcalendar/core/locales/es';
-import * as XLSX from 'xlsx';
 
 // tipo que define las vistas disponibles en el panel
 type Vista = 'inicio' | 'laboratorios' | 'calendario' | 'reservas' | 'solicitudes' | 'estudiantes' | 'reportes';
@@ -55,15 +54,15 @@ export class DocentesComponent implements OnDestroy, OnInit {
     vistaActual: Vista = 'inicio';
     // titulo que se muestra segun la vista
     titulos: Record<Vista, string> = {
-        inicio: 'Inicio', laboratorios: 'Laboratorios', calendario: 'Calendario',
+        inicio: 'Inicio', laboratorios: 'Espacios académicos', calendario: 'Calendario',
         reservas: 'Mis reservas', solicitudes: 'Solicitudes',
         estudiantes: 'Gestión de estudiantes', reportes: 'Reportes de incidencias'
     };
     // descripcion que acompaña a cada titulo
     descripciones: Record<Vista, string> = {
         inicio: 'Resumen general del panel de reservas',
-        laboratorios: 'Consulta los laboratorios disponibles',
-        calendario: 'Consulta la programación de los laboratorios o aulas de cómputo',
+        laboratorios: 'Consulta los espacios académicos disponibles',
+        calendario: 'Consulta la programación de los espacios académicos',
         reservas: 'Consulta tus reservas registradas',
         solicitudes: 'Realiza una nueva solicitud de reserva',
         estudiantes: 'Administra los estudiantes de tus asignaturas y grupos',
@@ -246,6 +245,8 @@ nowIndicator: true,
         try {
             // valida que la extension sea xlsx o xls
             if (!/\.(xlsx|xls)$/i.test(archivo.name)) throw new Error('Selecciona un archivo XLSX o XLS.');
+            // La librería solo se carga al previsualizar un archivo para aligerar el panel.
+            const XLSX = await import('xlsx');
             // lee el contenido del archivo en binario
             const contenido = await archivo.arrayBuffer();
             // si el usuario cambio de archivo mientras tanto se cancela
