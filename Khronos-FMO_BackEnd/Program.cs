@@ -48,6 +48,7 @@ if (args.Length == 2 && args[0] == "--establecer-clave")
     Console.WriteLine("Contraseña actualizada.");
     return;
 }
+
 app.Use(async (ctx, next) =>
 {
     try
@@ -93,10 +94,20 @@ app.Use(async (ctx, next) =>
 });
 if (app.Environment.IsDevelopment()) app.MapOpenApi();
 
+app.UseCors("Angular"); app.UseAuthentication(); app.UseAuthorization(); app.MapControllers(); app.Run();
+
+app.Use(async (ctx, next) => { try { await next(); } catch (Exception ex) when (ex is PostgresException || ex is DbUpdateException) { if (ctx.Response.HasStarted) throw; var pg = ex as PostgresException ?? ex.InnerException as PostgresException; app.Logger.LogWarning(ex, "Error de base de datos"); ctx.Response.StatusCode = pg?.SqlState is "P0001" or "40001" or "40P01" ? 409 : pg?.SqlState?.StartsWith("23") == true ? 409 : 500; await ctx.Response.WriteAsJsonAsync(new { mensaje = pg?.SqlState == "P0001" ? pg.MessageText : pg?.SqlState == "23503" ? "El registro tiene relaciones con otros datos. Quite las asociaciones permitidas antes de eliminarlo." : ctx.Response.StatusCode == 409 ? "La operación incumple una regla de la base de datos o existe un conflicto concurrente." : "Error de base de datos." }); } });
+if (app.Environment.IsDevelopment()) 
+
+app.MapOpenApi();
+
+
 app.UseDefaultFiles();
 app.UseStaticFiles();
 
 app.UseCors("Angular");
+
+
 app.UseAuthentication();
 app.UseAuthorization();
 
@@ -105,3 +116,4 @@ app.MapFallback("/api/{**path}", () => Results.NotFound());
 app.MapFallbackToFile("index.html");
 
 app.Run();
+
