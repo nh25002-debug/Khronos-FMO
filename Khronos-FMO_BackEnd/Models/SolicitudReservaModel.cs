@@ -16,6 +16,7 @@ public class SolicitudReservaModel
     public int IdGrupo { get; set; }
     [MaxLength(20)] public string? TipoSolicitud { get; set; }
     public string? Justificacion { get; set; }
+    public string? RecursosRequeridos { get; set; }
     [JsonIgnore] public ICollection<HistorialModel> ListaHistorialHistorialSolicitud { get; set; } = new List<HistorialModel>();
     [JsonIgnore] public ICollection<HistorialReservaModel> ListaHistorialReservaHistorialSolicitud { get; set; } = new List<HistorialReservaModel>();
     [JsonIgnore] public EspaciosModel? RefEspaciosSolicitudEspacio { get; set; }

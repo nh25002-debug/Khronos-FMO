@@ -14,6 +14,9 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./database/Khronos-FMO-Actualizada.sql:/docker-entrypoint-initdb.d/01-base.sql:ro
+      - ./database/20261129_justificacion_extraordinaria.sql:/docker-entrypoint-initdb.d/02-justificacion.sql:ro
+      - ./database/20261129_solo_extraordinarias.sql:/docker-entrypoint-initdb.d/03-extraordinarias.sql:ro
+      - ./database/20261129_piloto.sql:/docker-entrypoint-initdb.d/04-piloto.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d Khronos-FMO && PGPASSWORD=\"$$POSTGRES_PASSWORD\" psql -h 127.0.0.1 -U postgres -d Khronos-FMO -tAc \"SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE'\" | grep -qx 24"]
       interval: 5s
@@ -38,12 +41,22 @@ services:
     environment:
       ASPNETCORE_URLS: http://+:8080
       ASPNETCORE_ENVIRONMENT: Development
+      Smtp__Host: ${SMTP_HOST:-correo}
+      Smtp__Port: ${SMTP_PORT:-1025}
+      Smtp__From: ${SMTP_FROM:-khronos@piloto.invalid}
+      Smtp__User: ${SMTP_USER:-}
+      Smtp__Password: ${SMTP_PASSWORD:-}
+      Smtp__Ssl: ${SMTP_SSL:-false}
       ConnectionStrings__Khronos: "Host=pg-ues;Port=5432;Database=Khronos-FMO;Username=postgres;Password=${POSTGRES_PASSWORD:-ues2026}"
     ports:
       - "5080:8080"
     depends_on:
       pg-ues:
         condition: service_healthy
+  correo:
+    image: axllent/mailpit:latest
+    ports:
+      - "127.0.0.1:8025:8025"
   frontend:
     build: ./Frontend-Khronos-FMO
     ports:

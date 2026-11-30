@@ -16,7 +16,7 @@ builder.Services.AddDbContext<AppDbContext>(o => o.UseNpgsql(connection, npg => 
 builder.Services.AddControllers().AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 builder.Services.AddOpenApi();
 builder.Services.AddCors(o => o.AddPolicy("Angular", p => p.WithOrigins("http://localhost:4200").AllowAnyHeader().AllowAnyMethod().AllowCredentials()));
-builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(o => { o.Cookie.HttpOnly = true; o.Cookie.SameSite = SameSiteMode.Strict; o.Events.OnRedirectToLogin = c => { c.Response.StatusCode = 401; return Task.CompletedTask; }; o.Events.OnRedirectToAccessDenied = c => { c.Response.StatusCode = 403; return Task.CompletedTask; }; });
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(o => { o.Cookie.HttpOnly = true; o.Cookie.SameSite = SameSiteMode.Strict; o.Events.OnValidatePrincipal = async c => { var id=c.Principal?.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value; var rol=c.Principal?.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value; var db=c.HttpContext.RequestServices.GetRequiredService<AppDbContext>(); var actual=await db.Usuarios.AsNoTracking().Where(u=>u.CarnetUsuario==id).Select(u=>u.RefRolUsuariosRol!.Rol).SingleOrDefaultAsync(); if(!string.Equals(actual,rol,StringComparison.OrdinalIgnoreCase))c.RejectPrincipal(); }; o.Events.OnRedirectToLogin = c => { c.Response.StatusCode = 401; return Task.CompletedTask; }; o.Events.OnRedirectToAccessDenied = c => { c.Response.StatusCode = 403; return Task.CompletedTask; }; });
 builder.Services.AddAuthorization();
 builder.Services.AddScoped<Khronos.Data.Procedimientos>();
 var app = builder.Build();
@@ -48,6 +48,48 @@ if (args.Length == 2 && args[0] == "--establecer-clave")
     Console.WriteLine("Contraseña actualizada.");
     return;
 }
-app.Use(async (ctx, next) => { try { await next(); } catch (Exception ex) when (ex is PostgresException || ex is DbUpdateException) { if (ctx.Response.HasStarted) throw; var pg = ex as PostgresException ?? ex.InnerException as PostgresException; app.Logger.LogWarning(ex, "Error de base de datos"); ctx.Response.StatusCode = pg?.SqlState is "P0001" or "40001" or "40P01" ? 409 : pg?.SqlState?.StartsWith("23") == true ? 409 : 500; await ctx.Response.WriteAsJsonAsync(new { mensaje = pg?.SqlState == "P0001" ? pg.MessageText : pg?.SqlState == "23503" ? "El registro tiene relaciones con otros datos. Quite las asociaciones permitidas antes de eliminarlo." : ctx.Response.StatusCode == 409 ? "La operación incumple una regla de la base de datos o existe un conflicto concurrente." : "Error de base de datos." }); } });
+app.Use(async (ctx, next) =>
+{
+    try
+    {
+        await next();
+    }
+    catch (Exception ex) when (
+        ex is PostgresException || ex is DbUpdateException)
+    {
+        if (ctx.Response.HasStarted) throw;
+
+        var pg = ex as PostgresException
+                 ?? ex.InnerException as PostgresException;
+
+        app.Logger.LogWarning(ex, "Error de base de datos");
+
+        ctx.Response.StatusCode =
+            pg?.SqlState is "P0001" or "40001" or "40P01"
+            ? 409
+            : pg?.SqlState?.StartsWith("23") == true
+            ? 409
+            : 500;
+
+        var mensaje = pg?.SqlState switch
+        {
+            "P0001" => pg.MessageText,
+
+            "23505" when pg.ConstraintName ==
+                "uq_categoria_espacio_tipo"
+                => "Esta categoría y tipo ya están asignados al espacio académico.",
+
+            "23505" => "El registro ya existe.",
+
+            "23503" => "El registro tiene relaciones con otros datos. Quite las asociaciones permitidas antes de eliminarlo.",
+
+            _ => ctx.Response.StatusCode == 409
+                ? "La operación incumple una regla de la base de datos o existe un conflicto concurrente."
+                : "Error de base de datos."
+        };
+
+        await ctx.Response.WriteAsJsonAsync(new { mensaje });
+    }
+});
 if (app.Environment.IsDevelopment()) app.MapOpenApi();
 app.UseCors("Angular"); app.UseAuthentication(); app.UseAuthorization(); app.MapControllers(); app.Run();
