@@ -1,10 +1,156 @@
-/* You can add global styles to this file, and also import other style files */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
 body {
+    min-height: 100vh;
+    margin: 0;
     font-family: 'Inter', sans-serif;
 }
+
 h1, h2, h3 {
     font-family: 'Playfair Display', serif;
 }
+
 button, input, select, textarea {
     font-family: inherit;
+}
+
+img,
+svg,
+video {
+    max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    max-width: 100%;
+}
+
+app-docentes .pagina .contenido,
+app-docentes .pagina .caja,
+app-docentes .pagina .panel-estudiantes,
+app-docentes .pagina .tabla-contenedor {
+    min-width: 0;
+}
+
+app-docentes .pagina .tabla-contenedor {
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+}
+
+app-docentes .pagina .encabezado,
+app-docentes .pagina .titulo-seccion,
+app-docentes .pagina .encabezado-reporte,
+app-docentes .pagina .encabezado-historial,
+app-docentes .pagina .encabezado-calendario,
+app-docentes .pagina .encabezado-solicitud {
+    flex-wrap: wrap;
+}
+
+app-docentes .pagina .usuario {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 650px) {
+    app-docentes .pagina {
+        flex-direction: column;
+    }
+
+    app-docentes .pagina .menu {
+        width: 100%;
+        padding: 15px;
+    }
+
+    app-docentes .pagina .menu p {
+        margin: 6px 0 12px;
+    }
+
+    app-docentes .pagina .menu nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px;
+    }
+
+    app-docentes .pagina .menu a {
+        min-width: 0;
+        min-height: 44px;
+        margin: 0;
+        padding: 9px;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    app-docentes .pagina .contenido {
+        padding: 14px;
+    }
+
+    app-docentes .pagina .encabezado {
+        align-items: flex-start;
+    }
+
+    app-docentes .pagina .columna-derecha {
+        min-width: 0;
+    }
+
+    app-docentes .pagina #solicitudes .caja-solicitud {
+        padding: 18px;
+    }
+
+    app-docentes .pagina #solicitudes .campos-solicitud {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    app-docentes .pagina #solicitudes .campo-completo {
+        grid-column: auto;
+    }
+
+    app-docentes .pagina #reportes .encabezado-historial {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 420px) {
+    app-docentes .pagina .menu nav,
+    app-docentes .pagina .resumen,
+    app-docentes .pagina #reportes .resumen-incidencias {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    app-docentes .pagina .contenido {
+        padding: 10px;
+    }
+
+    app-docentes .pagina .caja,
+    app-docentes .pagina #solicitudes .caja-solicitud {
+        padding: 12px;
+    }
+
+    app-docentes .pagina .encabezado h1 {
+        font-size: 24px;
+    }
+
+    app-docentes .pagina .botones-solicitud {
+        display: flex;
+        flex-direction: column;
+    }
+
+    app-docentes .pagina .botones-solicitud button {
+        width: 100%;
+    }
+
+    app-docentes .pagina #calendario .calendario {
+        padding: 12px;
+    }
 }

@@ -687,3 +687,132 @@ th {
 }
 
 .editor-api{position:fixed;inset:0;background:#0008;z-index:1000;display:flex;align-items:center;justify-content:center;padding:1rem}.editor-api>.caja{width:min(520px,100%);max-height:90vh;overflow:auto}.editor-api label{display:block;margin:.6rem 0}.editor-api input,.editor-api select{display:block;width:100%;padding:.5rem;border:1px solid #bbb;border-radius:5px}.tabla-contenedor button{margin:3px}
+
+:host {
+    display: block;
+    min-height: 100vh;
+}
+
+.pagina,
+.contenido,
+.caja,
+.tabla-contenedor {
+    min-width: 0;
+}
+
+.tabla-contenedor {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.encabezado,
+.titulo-seccion,
+.encabezado-solicitudes {
+    flex-wrap: wrap;
+}
+
+.usuario {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+@media (max-width: 900px) {
+    .menu {
+        width: 200px;
+    }
+
+    .contenido {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 900px) {
+    .pagina {
+        flex-direction: column;
+    }
+
+    .menu {
+        width: 100%;
+        padding: 16px;
+    }
+
+    .menu p {
+        margin: 6px 0 12px;
+    }
+
+    .menu nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px;
+    }
+
+    .menu a {
+        min-width: 0;
+        min-height: 44px;
+        margin: 0;
+        padding: 9px;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    .contenido {
+        padding: 14px;
+    }
+
+    .encabezado {
+        align-items: flex-start;
+    }
+
+    .resumen {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .caja,
+    .caja-solicitudes {
+        padding: 15px;
+    }
+
+    .filtros-solicitudes select {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .acciones-solicitud {
+        min-width: 130px;
+    }
+}
+
+@media (max-width: 420px) {
+    .menu nav,
+    .resumen {
+        grid-template-columns: 1fr;
+    }
+
+    .contenido {
+        padding: 10px;
+    }
+
+    .caja,
+    .caja-solicitudes {
+        padding: 12px;
+    }
+
+    .encabezado h1 {
+        font-size: 24px;
+    }
+
+    .modal-solicitud {
+        max-height: calc(100dvh - 24px);
+        padding: 14px;
+    }
+
+    .editor-api {
+        padding: 12px;
+    }
+
+    .editor-api > .caja {
+        max-height: calc(100dvh - 24px);
+    }
+}

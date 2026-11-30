@@ -8,3 +8,88 @@
 .tabla-contenedor table{min-width:760px}th,td{overflow-wrap:break-word}.estado{white-space:nowrap}
 
 .leyenda-ocupacion{display:flex;flex-wrap:wrap;gap:12px 20px;margin:14px 0;color:#333;font-size:13px}.leyenda-ocupacion span{display:inline-flex;align-items:center;gap:7px}.leyenda-ocupacion i{width:14px;height:14px;border-radius:3px;flex:none}.tipo-ocupacion{display:inline-block;color:#fff;padding:5px 8px;border-radius:4px;font-size:12px;font-weight:600}.nota-ocupacion{font-size:13px}.calendario-grid{min-height:300px}
+@media (max-width: 900px) {
+    .menu {
+        width: 200px;
+    }
+
+    .contenido {
+        padding: 18px;
+    }
+
+    .tabla-contenedor {
+        max-width: 100%;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+@media (max-width: 620px) {
+    .pagina {
+        flex-direction: column;
+    }
+
+    .menu {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .menu p {
+        margin: 6px 0 12px;
+    }
+
+    .menu nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px;
+    }
+
+    .menu .enlace {
+        min-width: 0;
+        min-height: 44px;
+        margin: 0;
+        padding: 9px;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    .encabezado {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .usuario {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    .contenido {
+        padding: 14px;
+    }
+
+    .caja {
+        padding: 15px;
+    }
+
+    .resumen {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 420px) {
+    .menu nav,
+    .resumen {
+        grid-template-columns: 1fr;
+    }
+
+    .contenido {
+        padding: 10px;
+    }
+
+    .caja {
+        padding: 12px;
+    }
+
+    .encabezado h1 {
+        font-size: 24px;
+    }
+}
