@@ -8,6 +8,7 @@ public class EspaciosModel
     public string? NombreEspacio { get; set; }
     public int? IdUbicacion { get; set; }
     public int? Capacidad { get; set; }
+    [Range(0,365)] public int DiasAnticipacion { get; set; }
     [MaxLength(15)]
     public string? CarnetUsuario { get; set; }
     public EstadoEspacio? Estado { get; set; }

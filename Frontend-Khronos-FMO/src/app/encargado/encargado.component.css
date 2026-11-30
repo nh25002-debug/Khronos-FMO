@@ -6,3 +6,5 @@
 
 /* Evita comprimir excesivamente las columnas del panel. */
 .tabla-contenedor table{min-width:760px}th,td{overflow-wrap:break-word}.estado{white-space:nowrap}
+
+.leyenda-ocupacion{display:flex;flex-wrap:wrap;gap:12px 20px;margin:14px 0;color:#333;font-size:13px}.leyenda-ocupacion span{display:inline-flex;align-items:center;gap:7px}.leyenda-ocupacion i{width:14px;height:14px;border-radius:3px;flex:none}.tipo-ocupacion{display:inline-block;color:#fff;padding:5px 8px;border-radius:4px;font-size:12px;font-weight:600}.nota-ocupacion{font-size:13px}.calendario-grid{min-height:300px}

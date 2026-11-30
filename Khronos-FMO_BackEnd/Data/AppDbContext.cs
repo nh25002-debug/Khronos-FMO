@@ -109,6 +109,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             entity.Property(e => e.NombreEspacio).HasColumnName("nombre_espacio");
             entity.Property(e => e.IdUbicacion).HasColumnName("id_ubicacion");
             entity.Property(e => e.Capacidad).HasColumnName("capacidad");
+            entity.Property(e => e.DiasAnticipacion).HasColumnName("dias_anticipacion");
             entity.Property(e => e.CarnetUsuario).HasColumnName("carnet_usuario");
             entity.Property(e => e.Estado).HasColumnName("estado");
             entity.HasOne(e => e.RefUbicacionEspaciosUbicacion).WithMany(e => e.ListaEspaciosEspaciosUbicacion).HasForeignKey(e => e.IdUbicacion).HasPrincipalKey(e => e.IdUbicacion).OnDelete(DeleteBehavior.NoAction);
@@ -270,6 +271,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             entity.Property(e => e.IdMotivo).HasColumnName("id_motivo").IsRequired();
             entity.Property(e => e.TipoSolicitud).HasColumnName("tipo_solicitud").HasMaxLength(20);
             entity.Property(e => e.Justificacion).HasColumnName("justificacion");
+            entity.Property(e => e.RecursosRequeridos).HasColumnName("recursos_requeridos");
             entity.Property(e => e.FechaSolicitud).HasColumnName("fecha_solicitud").IsRequired().HasDefaultValueSql("CURRENT_TIMESTAMP");
             entity.Property(e => e.Estado).HasColumnName("estado").IsRequired().HasDefaultValueSql("'PENDIENTE'");
             entity.Property(e => e.IdGrupo).HasColumnName("id_grupo").IsRequired();

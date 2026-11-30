@@ -26,12 +26,30 @@ export class AdministradorComponent implements OnInit {
  async operacion(fn:()=>Promise<unknown>){if(this.ocupado)return;this.ocupado=true;this.error='';try{await fn();this.editor=null;await this.cargar();}catch(e){this.error=this.api.error(e);}finally{this.ocupado=false;this.cdr.markForCheck();}}
  async guardar(e:Event){e.preventDefault();const f=new FormData(e.target as HTMLFormElement), t=(k:string)=>String(f.get(k)||''), n=(k:string)=>Number(f.get(k)), d=this.seleccionado;
  if(this.editor==='usuario'){const body={carnet:t('carnet'),nombre:t('nombre')||null,apellido:t('apellido')||null,correo:t('correo')||null,telefono:t('telefono')||null,idRol:n('idRol'),contrasena:t('contrasena')||null};await this.operacion(()=>d?this.api.put('usuarios/'+encodeURIComponent(d.carnet),body):this.api.post('usuarios',body));}
- if(this.editor==='espacio'){const body={nombreEspacio:t('nombreEspacio'),idUbicacion:n('idUbicacion'),capacidad:n('capacidad'),carnetUsuario:t('carnetUsuario')||null,estado:t('estado')};await this.operacion(()=>d?this.api.put('espacios/'+d.idEspacio,body):this.api.post('espacios',body));}
+ if(this.editor==='espacio'){const body={nombreEspacio:t('nombreEspacio'),idUbicacion:n('idUbicacion'),capacidad:n('capacidad'),diasAnticipacion:n('diasAnticipacion'),carnetUsuario:t('carnetUsuario')||null,estado:t('estado')};await this.operacion(()=>d?this.api.put('espacios/'+d.idEspacio,body):this.api.post('espacios',body));}
  if(this.editor==='horario'){const body={idEspacio:n('idEspacio'),idGrupo:n('idGrupo'),diaSemana:t('diaSemana'),horaInicio:t('horaInicio')+':00',horaFinalizacion:t('horaFinalizacion')+':00',fechaInicioVigencia:t('fechaInicioVigencia'),fechaFinVigencia:t('fechaFinVigencia')};await this.operacion(()=>d?this.api.put('horarios/'+d.idHorario,body):this.api.post('horarios',body));}}
  eliminar(ruta:string){if(confirm('¿Eliminar este registro?'))void this.operacion(()=>this.api.delete(ruta));}
  resolver(id:number,estado:string){const resolucion=estado==='RESUELTA'?prompt('Describe la solución:'):null;if(estado==='RESUELTA'&&!resolucion?.trim())return;void this.operacion(()=>this.api.put('reportes/'+id+'/resolver',{estado,resolucion}));}
  nombreEspacio(id:number){return this.espacios.find(x=>x.idEspacio===id)?.nombreEspacio||id;}
- nombreTipo(id:number){return this.asociaciones.filter(x=>x.idEspacio===id).map(x=>x.categoria).join(', ')||'Sin categoría';}
+ nombreTipo(id: number) {
+    return this.asociaciones
+        .filter(x => x.idEspacio === id)
+        .map(x => this.formatearTipo(x.categoria))
+        .join(', ') || 'Sin categoría';
+}
+
+formatearTipo(tipo: string): string {
+    const nombres: Record<string, string> = {
+        Aula_de_computo: 'Aula de cómputo',
+        Laboratorio_de_Quimica: 'Laboratorio de Química',
+        Laboratorio_de_Fisica: 'Laboratorio de Física',
+        Laboratorio_de_Biologia: 'Laboratorio de Biología',
+        Laboratorio_de_Medicina: 'Laboratorio de Medicina',
+        Laboratorio_de_Ingenieria_Industrial: 'Laboratorio de Ingeniería Industrial'
+    };
+
+    return nombres[tipo] || tipo.replace(/_/g, ' ');
+}
  asignarCategoria(e:Event,id:number){e.preventDefault();const f=new FormData(e.target as HTMLFormElement);void this.operacion(()=>this.api.post('categoria-espacio',{idEspacio:id,idCategoria:Number(f.get('idCategoria')),categoria:f.get('categoria')}));}
 
   // vista activa por defecto al cargar el panel

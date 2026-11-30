@@ -98,12 +98,12 @@
         <!-- Espacios académicos disponibles -->
         <section class="vista" id="laboratorios" [class.activa]="vistaActual === 'laboratorios'">
             <div class="caja laboratorios">
-                <h2>Espacios académicos disponibles</h2>
-                <p>
+                <h2>Espacios académicos disponibles</h2><label>Filtrar por equipo o software <input [value]="filtroRecurso" (input)="filtroRecurso=$any($event.target).value"></label>
+                <div class="campos"><label>Fecha <input type="date" [value]="filtroFecha" (change)="filtroFecha=$any($event.target).value; filtroAplicado=false"></label><label>Inicio <input type="time" [value]="filtroInicio" (change)="filtroInicio=$any($event.target).value; filtroAplicado=false"></label><label>Fin <input type="time" [value]="filtroFin" (change)="filtroFin=$any($event.target).value; filtroAplicado=false"></label><button type="button" (click)="consultarFranja()">Buscar franja libre</button><button type="button" (click)="limpiarFranja()">Limpiar franja</button></div><p>
                     Aquí podrás consultar los espacios académicos,
                     sus características y disponibilidad.
                 </p>
-                <div class="tabla-contenedor"><table><thead><tr><th>Espacio</th><th>Ubicación</th><th>Capacidad</th><th>Estado</th></tr></thead><tbody>@for(x of espaciosTodos;track x.id){<tr><td>{{x.nombre}}</td><td>{{x.ubicacion}}</td><td>{{x.capacidad}}</td><td>{{x.estado}}</td></tr>} @empty {<tr><td colspan="4">Sin espacios</td></tr>}</tbody></table></div>
+                <div class="tabla-contenedor"><table><thead><tr><th>Espacio</th><th>Ubicación</th><th>Capacidad</th><th>Estado</th></tr></thead><tbody>@for(x of espaciosFiltrados;track x.id){<tr><td>{{x.nombre}}</td><td>{{x.ubicacion}}</td><td>{{x.capacidad}}</td><td>{{x.estado}} @for(r of recursosDe(x.id);track r.idRecurso){<p>{{r.nombre}} ({{r.cantidad}}) · {{r.tipoRecurso}}</p>}</td></tr>} @empty {<tr><td colspan="4">Sin espacios</td></tr>}</tbody></table></div>
             </div>
         </section>
         <!-- seccion del calendario-->
@@ -145,7 +145,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @for(x of reservas;track x.id){<tr><td>{{x.laboratorio}}</td><td>{{x.fecha}}</td><td>{{x.horaInicio}}</td><td>{{x.horaFin}}</td><td>{{x.estado}} {{x.motivoRechazo}}</td><td>@if(x.estado==='pendiente'||x.estado==='aprobada'){<button type="button" [disabled]="ocupado" (click)="cancelar(x.id)">Cancelar</button>}</td></tr>} @empty {<tr><td colspan="6">Sin reservas</td></tr>}
+                            @for(x of reservas;track x.id){<tr><td>{{x.laboratorio}}</td><td>{{x.fecha}}</td><td>{{x.horaInicio}}</td><td>{{x.horaFin}}</td><td>{{x.estado}} {{x.motivoRechazo}}</td><td><button type="button" (click)="verHistorial(x.id)">Historial</button>@if(x.estado==='pendiente'){<button type="button" (click)="editarReserva(x)">Editar</button>}@if(x.estado==='pendiente'||x.estado==='aprobada'){<button type="button" [disabled]="ocupado" (click)="cancelar(x.id)">Cancelar</button>}</td></tr>} @empty {<tr><td colspan="6">Sin reservas</td></tr>}
                         </tbody>
                     </table>
                 </div>
@@ -168,7 +168,11 @@
                     </div>
                 </div>
                 <!-- Formulario de reserva -->
-                <form id="form-reserva" (submit)="pendienteApi($event, false)">
+                <form id="form-reserva"
+                    (input)="mensajeReserva = ''"
+                    (change)="mensajeReserva = ''"
+                    (reset)="mensajeReserva = ''"
+                    (submit)="mensajeReserva = ''; pendienteApi($event, false)">
                     <!-- INFORMACIÓN DE LA RESERVA -->
                     <h3 class="subtitulo-solicitud">
                         01. Información de la reserva
@@ -196,7 +200,7 @@
                                 Espacio académico
                             </label>
                             <select id="laboratorio"
-                                    name="laboratorio"
+                                    name="laboratorio" (change)="recursoEspacio=+$any($event.target).value"
                                     required>
 <option value="">
                                     Seleccione un espacio
@@ -261,7 +265,9 @@
                         <div class="campo-solicitud"><label for="grupo-reserva">Grupo</label><select id="grupo-reserva" name="grupo" required (change)="grupoReserva=$any($event.target).value" [value]="grupoReserva"><option value="">Seleccione grupo</option>@for(g of gruposReserva;track g.idGrupo){<option [value]="g.idGrupo">{{g.grupo}}</option>}</select></div>
 <div class="campo-solicitud"><label>Cantidad de estudiantes</label><input type="number" [value]="cantidadGrupo" readonly></div>
 <div class="campo-solicitud campo-completo"><label for="motivo">Motivo de la reserva</label><select id="motivo" name="motivo" required><option value="">Seleccione motivo</option>@for(m of motivos;track m.idMotivo){<option [value]="m.idMotivo">{{m.motivo}}</option>}</select></div>
-<p>Los grupos se administran en Estudiantes. El equipo requerido no dispone de un campo en la API de reservas.</p></div>
+<div class="campo-solicitud"><label for="tipo-solicitud">Tipo de solicitud</label><input id="tipo-solicitud" value="Extraordinaria" readonly></div>
+<div class="campo-solicitud campo-completo"><label for="justificacion">Motivo detallado / justificación (obligatorio)</label><textarea id="justificacion" name="justificacion" rows="3" required placeholder="Explique por qué necesita reservar el espacio académico"></textarea></div>
+<div class="campo-solicitud campo-completo"><label>Recursos requeridos (nombres separados por comas)<input name="recursos_requeridos" [value]="recursosTexto" (input)="recursosTexto=$any($event.target).value" placeholder="Proyector, computadora"></label><p>Disponibles: @for(r of recursosDe(recursoEspacio);track r.idRecurso){ {{r.nombre}} ({{r.cantidad}}); }</p>@if(faltantes.length){<p role="alert">Recursos no registrados en este espacio: {{faltantes.join(', ')}}</p>}</div><p>Los grupos se administran en Estudiantes.</p></div>
 <!-- Aviso de aprobación -->
                     <div class="aviso-solicitud">
                         <span>ⓘ</span>
