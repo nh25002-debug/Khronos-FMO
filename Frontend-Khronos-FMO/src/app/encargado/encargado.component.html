@@ -1,90 +1,775 @@
 <div class="pagina">
- <aside class="menu">
-  <h2><img src="img/calendario-de-reloj-de-tiempo.png" class="icono-menu" alt=""> Khrónos-FMO</h2>
-  <p>Facultad Multidisciplinaria Oriental</p>
-  <nav>
-   @for(m of menu;track m.id){<button type="button" class="enlace" [class.activo]="vista===m.id" [attr.aria-current]="vista===m.id?'page':null" (click)="cambiar(m.id)"><img [src]="'img/'+m.icono" class="icono-menu" alt="">{{m.titulo}}</button>}
-   <button type="button" class="enlace" (click)="salir()"><img src="img/salir-alt.png" class="icono-menu" alt="">Cerrar sesión</button>
-  </nav>
- </aside>
- <main class="contenido">
-  <header class="encabezado"><div><h1>{{titulo}}</h1><p>Gestión de espacios asignados</p></div><span class="usuario"><img src="img/administrador.png" class="icono-menu" alt=""> Encargado</span></header>
-  <button class="secundario" type="button" (click)="cargar()" [disabled]="ocupado">{{ocupado?'Procesando…':'Actualizar datos'}}</button>
-  @if(error){<p class="alerta" role="alert">{{error}}</p>} @if(mensaje){<p class="exito" role="status">{{mensaje}}</p>}
-  @switch(vista){
-   @case('inicio'){
-    <div class="resumen">
-     <div class="caja tarjeta-resumen"><img src="img/laboratorios.png" alt=""><div><p>Mis espacios</p><h2>{{datos.espacios.length}}</h2><small>Espacios asignados</small></div></div>
-     <div class="caja tarjeta-resumen"><img src="img/pendientes.png" alt=""><div><p>Pendientes</p><h2>{{pendientes}}</h2><small>Solicitudes por revisar</small></div></div>
-     <div class="caja tarjeta-resumen"><img src="img/aporbadas.png" alt=""><div><p>Aprobadas</p><h2>{{aprobadas}}</h2><small>Reservas confirmadas</small></div></div>
-    </div><section class="caja"><h2>Resumen del encargado</h2><p>Selecciona una opción del menú para consultar o administrar tus espacios.</p></section>
-   }
-   @case('solicitudes'){
-    <section class="caja"><h2>Solicitudes de reserva</h2><p>Solo puedes aprobar o rechazar solicitudes de tus espacios.</p>
-     <div class="campos"><label>Estado<select [(ngModel)]="filtro"><option value="todas">Todas</option><option value="pendiente">Pendientes</option><option value="aprobada">Aprobadas</option><option value="rechazada">Rechazadas</option><option value="cancelada">Canceladas</option></select></label><label>Espacio<select [(ngModel)]="espacio"><option [ngValue]="0">Todos</option>@for(e of datos.espacios;track e.idEspacio){<option [ngValue]="e.idEspacio">{{e.nombreEspacio}}</option>}</select></label></div>
-     <div class="tabla-contenedor"><table><thead><tr><th>Solicitante</th><th>Espacio</th><th>Fecha y horario</th><th>Asignatura</th><th>Estudiantes</th><th>Motivo</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>@for(s of filtradas;track s.id){<tr><td>{{s.docente}}</td><td>{{s.laboratorio}}</td><td>{{s.fecha}}<br>{{s.horaInicio}} – {{s.horaFin}}</td><td>{{s.asignatura}}</td><td>{{s.cantidadEstudiantes}}</td><td>{{s.motivo}} @if(s.tipoSolicitud){<p>Tipo: {{s.tipoSolicitud}}</p><p>Justificación: {{s.justificacion}}</p><p>Recursos: {{s.recursosRequeridos || "No indicados"}}</p>} @if(s.motivoRechazo){<p>Rechazo: {{s.motivoRechazo}}</p>}</td><td><span class="estado" [class.verde]="s.estado==='aprobada'">{{etiqueta(s.estado)}}</span></td><td>@if(s.estado==='pendiente'){<button class="aprobar" [disabled]="ocupado" (click)="decidir(s.id,'APROBADA')">Aprobar</button><button class="peligro" [disabled]="ocupado" (click)="decidir(s.id,'RECHAZADA')">Rechazar</button>}</td></tr>}@empty{<tr><td colspan="8">No hay solicitudes.</td></tr>}</tbody></table></div>
-    </section>
-   }
-   @case('laboratorios'){
-    <section class="caja"><h2>Espacios asignados</h2><div class="tabla-contenedor"><table><thead><tr><th>Nombre</th><th>Ubicación</th><th>Capacidad</th><th>Estado</th></tr></thead><tbody>@for(e of datos.espacios;track e.idEspacio){<tr><td>{{e.nombreEspacio}}</td><td>{{e.ubicacion}}</td><td>{{e.capacidad}}</td><td>{{etiqueta(e.estado)}}</td></tr>}@empty{<tr><td colspan="4">No tienes espacios asignados.</td></tr>}</tbody></table></div></section>
-   }
-   @case('uso'){<section class="caja"><h2>Aprobaciones por período</h2><div class="campos"><label>Desde<input type="date" [(ngModel)]="desdeUso"></label><label>Hasta<input type="date" [(ngModel)]="hastaUso"></label></div><button (click)="consultarUso()">Consultar</button><div class="tabla-contenedor"><table><thead><tr><th>Espacio</th><th>Aprobaciones del período</th><th>Cancelaciones posteriores de esas aprobaciones</th></tr></thead><tbody>@for(r of uso;track r.idEspacio){<tr><td>{{nombre(r.idEspacio)}}</td><td>{{r.aprobadas}}</td><td>{{r.canceladas}}</td></tr>}@empty{<tr><td colspan="3">Sin resultados.</td></tr>}</tbody></table></div></section>}
-   @case('horarios'){
-    <section class="caja"><h2>{{horario.idHorario?'Editar':'Registrar'}} horario ordinario</h2><form (ngSubmit)="guardarHorario()"><div class="campos">
-    <label>Espacio<select name="espacio" [(ngModel)]="horario.idEspacio"><option [ngValue]="0">Seleccione</option>@for(e of datos.espacios;track e.idEspacio){<option [ngValue]="e.idEspacio">{{e.nombreEspacio}}</option>}</select></label>
-    <label>Grupo<select name="grupo" [(ngModel)]="horario.idGrupo"><option [ngValue]="0">Seleccione</option>@for(g of gruposHorario;track g.idGrupo){<option [ngValue]="g.idGrupo">{{g.grupo}} · {{g.codigoAsignatura}}</option>}</select></label>
-    <label>Día<select name="dia" [(ngModel)]="horario.diaSemana">@for(d of diasHorario;track d){<option [value]="d">{{d}}</option>}</select></label>
-    <label>Inicio<input type="time" name="inicio" [(ngModel)]="horario.horaInicio" required></label><label>Fin<input type="time" name="fin" [(ngModel)]="horario.horaFinalizacion" required></label>
-    <label>Inicio de vigencia<input type="date" name="desde" [(ngModel)]="horario.fechaInicioVigencia" required></label><label>Fin de vigencia<input type="date" name="hasta" [(ngModel)]="horario.fechaFinVigencia" required></label></div>
-    <button type="submit" [disabled]="ocupado">Guardar horario</button><button type="button" class="secundario" (click)="horario=nuevoHorario()">Limpiar</button></form></section>
-    <section class="caja"><h2>Horarios registrados</h2><div class="tabla-contenedor"><table><thead><tr><th>Espacio</th><th>Grupo</th><th>Día</th><th>Horario</th><th>Vigencia</th><th>Acciones</th></tr></thead><tbody>@for(h of datos.horarios;track h.idHorario){<tr><td>{{nombre(h.idEspacio)}}</td><td>{{h.idGrupo}}</td><td>{{h.diaSemana}}</td><td>{{h.horaInicio}} – {{h.horaFinalizacion}}</td><td>{{h.fechaInicioVigencia}} – {{h.fechaFinVigencia}}</td><td><button (click)="editarHorario(h)">Editar</button><button class="peligro" (click)="quitarHorario(h.idHorario)">Quitar</button></td></tr>}@empty{<tr><td colspan="6">Sin horarios.</td></tr>}</tbody></table></div></section>
-   }
-   @case('calendario'){
-    <section class="caja">
-     <h2>Calendario de ocupación de espacios académicos</h2>
-     <p>Consulta los horarios ordinarios vigentes, las reservas aprobadas y los bloqueos temporales de tus espacios asignados.</p>
-     <div class="campos">
-      <label>Ir a fecha<input type="date" [(ngModel)]="fecha" (change)="irAFecha()"></label>
-      <label>Espacio<select [ngModel]="espacio" (ngModelChange)="espacio=$event; actualizarCalendario()"><option [ngValue]="0">Todos</option>@for(e of datos.espacios;track e.idEspacio){<option [ngValue]="e.idEspacio">{{e.nombreEspacio}}</option>}</select></label>
-      <label>Tipo de ocupación<select [ngModel]="tipoOcupacion" (ngModelChange)="tipoOcupacion=$event; actualizarCalendario()"><option value="todos">Todos</option><option value="ordinario">Ordinario</option><option value="extraordinario">Reserva extraordinaria</option><option value="bloqueo">Bloqueo temporal</option><option value="reserva">Reserva histórica</option></select></label>
-     </div>
-     <div class="leyenda-ocupacion" aria-label="Leyenda del calendario">
-      <span><i [style.background]="coloresOcupacion.ordinario"></i>Horario ordinario</span>
-      <span><i [style.background]="coloresOcupacion.extraordinario"></i>Reserva extraordinaria aprobada</span>
-      <span><i [style.background]="coloresOcupacion.bloqueo"></i>Bloqueo temporal</span>
-      <span><i [style.background]="coloresOcupacion.reserva"></i>Reserva histórica</span>
-     </div>
-     <div class="calendario-grid" #contenedorCalendario></div>
-     <h3>Agenda de ocupación de la semana visible</h3>
-     <div class="tabla-contenedor"><table><thead><tr><th>Fecha</th><th>Espacio</th><th>Horario</th><th>Tipo de ocupación</th><th>Detalle</th></tr></thead><tbody>
-      @for(e of eventos;track e.id){<tr><td>{{e.fecha}}</td><td>{{e.espacio}}</td><td>{{e.horaInicio}} – {{e.horaFin}}</td><td><span class="tipo-ocupacion" [style.background]="coloresOcupacion[e.tipo]">{{e.etiqueta}}</span></td><td>{{e.detalle}}</td></tr>}
-      @empty{<tr><td colspan="5">No hay ocupación registrada para esta semana y filtros.</td></tr>}
-     </tbody></table></div>
-     <p class="nota-ocupacion">Los espacios en mantenimiento se consultan en el módulo Mantenimiento. Un intervalo sin eventos no garantiza disponibilidad: se aplican las reglas de reserva de PostgreSQL.</p>
-    </section>
-    <section class="caja"><h2>Horarios ordinarios</h2><div class="tabla-contenedor"><table><thead><tr><th>Espacio</th><th>Día</th><th>Horario</th><th>Vigencia</th><th>Grupo</th></tr></thead><tbody>@for(h of datos.horarios;track h.idHorario){@if(!espacio||h.idEspacio===espacio){<tr><td>{{nombre(h.idEspacio)}}</td><td>{{h.diaSemana}}</td><td>{{h.horaInicio}} – {{h.horaFinalizacion}}</td><td>{{h.fechaInicioVigencia}} – {{h.fechaFinVigencia}}</td><td>{{h.idGrupo}}</td></tr>}}@empty{<tr><td colspan="5">No hay horarios registrados.</td></tr>}</tbody></table></div></section>
-   }
-   @case('disponibilidad'){
-    <section class="caja"><h2>Registrar o editar disponibilidad</h2><p>El horario de esta tabla es informativo. Los bloqueos temporales restringen las reservas de acuerdo con las reglas de la base de datos.</p><form (ngSubmit)="guardarDisponibilidad()" class="campos"><label>Espacio<select name="dispEspacio" [(ngModel)]="disponibilidad.idEspacio" [disabled]="!!disponibilidad.id" required><option [ngValue]="0">Seleccione</option>@for(e of datos.espacios;track e.idEspacio){<option [ngValue]="e.idEspacio">{{e.nombreEspacio}}</option>}</select></label><label>Horario<input name="dispHorario" [(ngModel)]="disponibilidad.horario" maxlength="200" placeholder="Lunes a viernes, 07:00 - 18:00" required></label><label>Estado<select name="dispEstado" [(ngModel)]="disponibilidad.estado"><option value="Disponible">Disponible</option><option value="Reservado">Reservado</option><option value="En_mantenimiento">En mantenimiento</option></select></label><div class="acciones"><button type="submit" [disabled]="ocupado||!disponibilidad.idEspacio||!disponibilidad.horario.trim()">Guardar</button><button type="button" class="secundario" (click)="limpiarDisponibilidad()">Limpiar</button></div></form></section>
-    <section class="caja"><h2>Disponibilidad registrada</h2><div class="tabla-contenedor"><table><thead><tr><th>Espacio</th><th>Horario</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>@for(d of datos.disponibilidad;track d.idDisponibilidad){<tr><td>{{nombre(d.idEspacio)}}</td><td>{{d.horario}}</td><td>{{etiqueta(d.estado)}}</td><td><button class="secundario" (click)="editarDisponibilidad(d)">Editar</button><button class="peligro" [disabled]="ocupado" (click)="quitar('disponibilidad',d.idEspacio,d.idDisponibilidad)">Eliminar</button></td></tr>}@empty{<tr><td colspan="4">Sin registros.</td></tr>}</tbody></table></div></section>
-   }
-   @case('bloqueos'){
-    <section class="caja"><h2>Nuevo bloqueo temporal</h2><form class="campos" (ngSubmit)="guardarBloqueo()"><label>Espacio<select name="bloqEspacio" [(ngModel)]="bloqueo.idEspacio" required><option [ngValue]="0">Seleccione</option>@for(e of datos.espacios;track e.idEspacio){<option [ngValue]="e.idEspacio">{{e.nombreEspacio}}</option>}</select></label><label>Fecha<input name="bloqFecha" type="date" [(ngModel)]="bloqueo.fecha" required></label><label>Inicio<input name="bloqInicio" type="time" [(ngModel)]="bloqueo.horaInicio" required></label><label>Fin<input name="bloqFin" type="time" [(ngModel)]="bloqueo.horaFin" required></label><label>Motivo<input name="bloqMotivo" [(ngModel)]="bloqueo.motivo" maxlength="200" required></label><div class="acciones"><button type="submit" [disabled]="ocupado||!bloqueo.idEspacio||!bloqueo.fecha||!bloqueo.motivo.trim()">Registrar bloqueo</button></div></form></section>
-    <section class="caja"><h2>Bloqueos registrados</h2><div class="tabla-contenedor"><table><thead><tr><th>Espacio</th><th>Fecha</th><th>Horario</th><th>Motivo</th><th>Acciones</th></tr></thead><tbody>@for(b of datos.bloqueos;track b.idBloqueo){<tr><td>{{nombre(b.idEspacio)}}</td><td>{{b.fecha}}</td><td>{{b.horaInicio}} – {{b.horaFin}}</td><td>{{b.motivo}}</td><td><button class="peligro" [disabled]="ocupado" (click)="quitar('bloqueos',b.idEspacio,b.idBloqueo)">Quitar</button></td></tr>}@empty{<tr><td colspan="5">Sin bloqueos.</td></tr>}</tbody></table></div></section>
-   }
-   @case('mantenimiento'){
-    <section class="caja"><h2>Mantenimiento de espacios</h2><p>El procedimiento de PostgreSQL valida las reservas activas antes de bloquear un espacio.</p><div class="tabla-contenedor"><table><thead><tr><th>Espacio</th><th>Estado</th><th>Acción</th></tr></thead><tbody>@for(e of datos.espacios;track e.idEspacio){<tr><td>{{e.nombreEspacio}}</td><td>{{etiqueta(e.estado)}}</td><td><button [disabled]="ocupado" (click)="mantenimiento(e)">{{e.estado==='En_mantenimiento'?'Finalizar mantenimiento':'Iniciar mantenimiento'}}</button></td></tr>}@empty{<tr><td colspan="3">No tienes espacios asignados.</td></tr>}</tbody></table></div></section>
-   }
-   @case('recursos'){
-    <section class="caja"><h2>Asignar recursos existentes</h2><form class="campos" (ngSubmit)="guardarRecurso()"><label>Espacio<select name="recEspacio" [(ngModel)]="recurso.idEspacio"><option [ngValue]="0">Seleccione</option>@for(e of datos.espacios;track e.idEspacio){<option [ngValue]="e.idEspacio">{{e.nombreEspacio}}</option>}</select></label><label>Recurso<select name="recId" [(ngModel)]="recurso.idRecurso"><option [ngValue]="0">Seleccione</option>@for(r of datos.catalogo;track r.idRecurso){<option [ngValue]="r.idRecurso">{{r.nombre}}</option>}</select></label><label>Cantidad<input type="number" name="recCantidad" min="1" step="1" [(ngModel)]="recurso.cantidad" required></label><div class="acciones"><button type="submit" [disabled]="ocupado||!recurso.idEspacio||!recurso.idRecurso||recurso.cantidad<1">Guardar cantidad</button></div></form></section>
-    <section class="caja"><h2>Recursos de mis espacios</h2><div class="tabla-contenedor"><table><thead><tr><th>Espacio</th><th>Recurso</th><th>Cantidad</th><th>Acciones</th></tr></thead><tbody>@for(r of datos.recursos;track r.idEspacioRecurso){<tr><td>{{nombre(r.idEspacio)}}</td><td>{{r.nombre}}</td><td>{{r.cantidad}}</td><td><button class="secundario" (click)="editarRecurso(r)">Editar</button><button class="peligro" [disabled]="ocupado" (click)="quitar('recursos',r.idEspacio,r.idEspacioRecurso)">Quitar</button></td></tr>}@empty{<tr><td colspan="4">Sin recursos asignados.</td></tr>}</tbody></table></div></section>
-   }
-   @case('reportes'){
-    <section class="caja"><h2>Incidencias de mis espacios</h2><div class="tabla-contenedor"><table><thead><tr><th>Espacio</th><th>Reportado por</th><th>Fecha</th><th>Descripción</th><th>Estado / resolución</th><th>Acciones</th></tr></thead><tbody>@for(r of datos.reportes;track r.idReporte){<tr><td>{{nombre(r.idEspacio)}}</td><td>{{r.carnetUsuario}}</td><td>{{r.fechaHora}}</td><td>{{r.descripcion}} @if(r.evidencia){<p>Evidencia: {{r.evidencia}}</p>}</td><td>{{etiqueta(r.estado)}}<p>{{r.resolucion}}</p></td><td>@if(r.estado!=='RESUELTA'){<button class="secundario" [disabled]="ocupado" (click)="resolver(r,'EN_PROCESO')">En proceso</button><button class="aprobar" [disabled]="ocupado" (click)="resolver(r,'RESUELTA')">Resolver</button>}</td></tr>}@empty{<tr><td colspan="6">No hay incidencias registradas.</td></tr>}</tbody></table></div></section>
-   }
-   @case('historial'){
-    <section class="caja"><h2>Historial de reservas de mis espacios</h2><p>Últimos 500 registros históricos disponibles.</p><div class="tabla-contenedor"><table><thead><tr><th>Solicitud</th><th>Espacio</th><th>Solicitante (carnet)</th><th>Fecha de reserva</th><th>Horario</th><th>Estado</th><th>Fecha de resolución</th></tr></thead><tbody>@for(h of datos.historial;track h.idHistorial){<tr><td>{{h.idSolicitud}}</td><td>{{nombre(h.idEspacio)}}</td><td>{{h.carnetUsuario}}</td><td>{{h.fecha}}</td><td>{{h.horaInicio}} – {{h.horaFin}}</td><td>{{etiqueta(h.estado)}}</td><td>{{h.fechaResolucion}}</td></tr>}@empty{<tr><td colspan="7">No hay registros históricos.</td></tr>}</tbody></table></div></section>
-   }
-  }
- </main>
+  <aside class="menu">
+    <h2>
+      <img src="img/calendario-de-reloj-de-tiempo.png" class="icono-menu" alt="">
+      Khrónos-FMO
+    </h2>
+    <p>Facultad Multidisciplinaria Oriental</p>
+    <nav>
+      @for (m of menu;track m.id) {
+        <button type="button" class="enlace" [class.activo]="vista===m.id" [attr.aria-current]="vista===m.id?'page':null" (click)="cambiar(m.id)">
+          <img [src]="'img/'+m.icono" class="icono-menu" alt="">
+          {{m.titulo}}
+        </button>
+      }
+      <button type="button" class="enlace" (click)="salir()">
+        <img src="img/salir-alt.png" class="icono-menu" alt="">
+        Cerrar sesión
+      </button>
+    </nav>
+  </aside>
+  <main class="contenido">
+    <header class="encabezado">
+      <div>
+        <h1>{{titulo}}</h1>
+        <p>Gestión de espacios asignados</p>
+      </div>
+      <span class="usuario">
+        <img src="img/administrador.png" class="icono-menu" alt="">
+        Encargado
+      </span>
+    </header>
+    <button class="secundario" type="button" (click)="cargar()" [disabled]="ocupado">{{ocupado?'Procesando…':'Actualizar datos'}}</button>
+    @if (error) {
+      <p class="alerta" role="alert">{{error}}</p>
+    }
+    @if (mensaje) {
+      <p class="exito" role="status">{{mensaje}}</p>
+    }
+    @switch (vista) {
+      @case ('inicio') {
+        <!-- vista de inicio -->
+        <div class="resumen">
+          <div class="caja tarjeta-resumen">
+            <img src="img/laboratorios.png" alt="">
+            <div>
+              <p>Mis espacios</p>
+              <h2>{{datos.espacios.length}}</h2>
+              <small>Espacios asignados</small>
+            </div>
+          </div>
+          <div class="caja tarjeta-resumen">
+            <img src="img/pendientes.png" alt="">
+            <div>
+              <p>Pendientes</p>
+              <h2>{{pendientes}}</h2>
+              <small>Solicitudes por revisar</small>
+            </div>
+          </div>
+          <div class="caja tarjeta-resumen">
+            <img src="img/aporbadas.png" alt="">
+            <div>
+              <p>Aprobadas</p>
+              <h2>{{aprobadas}}</h2>
+              <small>Reservas confirmadas</small>
+            </div>
+          </div>
+        </div>
+        <section class="caja">
+          <h2>Resumen del encargado</h2>
+          <p>Selecciona una opción del menú para consultar o administrar tus espacios.</p>
+        </section>
+      }
+      @case ('solicitudes') {
+        <!-- solicitudes de reserva -->
+        <section class="caja">
+          <h2>Solicitudes de reserva</h2>
+          <p>Solo puedes aprobar o rechazar solicitudes de tus espacios.</p>
+          <div class="campos">
+            <label>
+              Estado
+              <select [(ngModel)]="filtro">
+                <option value="todas">Todas</option>
+                <option value="pendiente">Pendientes</option>
+                <option value="aprobada">Aprobadas</option>
+                <option value="rechazada">Rechazadas</option>
+                <option value="cancelada">Canceladas</option>
+              </select>
+            </label>
+            <label>
+              Espacio
+              <select [(ngModel)]="espacio">
+                <option [ngValue]="0">Todos</option>
+                @for (e of datos.espacios;track e.idEspacio) {
+                  <option [ngValue]="e.idEspacio">{{e.nombreEspacio}}</option>
+                }
+              </select>
+            </label>
+          </div>
+          <div class="tabla-contenedor">
+            <table>
+              <thead>
+                <tr>
+                  <th>Solicitante</th>
+                  <th>Espacio</th>
+                  <th>Fecha y horario</th>
+                  <th>Asignatura</th>
+                  <th>Estudiantes</th>
+                  <th>Motivo</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (s of filtradas;track s.id) {
+                  <tr>
+                    <td>{{s.docente}}</td>
+                    <td>{{s.laboratorio}}</td>
+                    <td>
+                      {{s.fecha}}
+                      <br>
+                      {{s.horaInicio}} – {{s.horaFin}}
+                    </td>
+                    <td>{{s.asignatura}}</td>
+                    <td>{{s.cantidadEstudiantes}}</td>
+                    <td>
+                      {{s.motivo}}
+                      @if (s.tipoSolicitud) {
+                        <p>Tipo:{{s.tipoSolicitud}}</p>
+                        <p>Justificación:{{s.justificacion}}</p>
+                        <p>Recursos:{{s.recursosRequeridos || "No indicados"}}</p>
+                      }
+                      @if (s.motivoRechazo) {
+                        <p>Rechazo:{{s.motivoRechazo}}</p>
+                      }
+                    </td>
+                    <td>
+                      <span class="estado" [class.verde]="s.estado==='aprobada'">{{etiqueta(s.estado)}}</span>
+                    </td>
+                    <td>
+                      @if (s.estado==='pendiente') {
+                        <button class="aprobar" [disabled]="ocupado" (click)="decidir(s.id,'APROBADA')">Aprobar</button>
+                        <button class="peligro" [disabled]="ocupado" (click)="decidir(s.id,'RECHAZADA')">Rechazar</button>
+                      }
+                    </td>
+                  </tr>
+                }
+                @empty {
+                  <tr>
+                    <td colspan="8">No hay solicitudes.</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      }
+      @case ('laboratorios') {
+        <!-- espacios asignados -->
+        <section class="caja">
+          <h2>Espacios asignados</h2>
+          <div class="tabla-contenedor">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Ubicación</th>
+                  <th>Capacidad</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (e of datos.espacios;track e.idEspacio) {
+                  <tr>
+                    <td>{{e.nombreEspacio}}</td>
+                    <td>{{e.ubicacion}}</td>
+                    <td>{{e.capacidad}}</td>
+                    <td>{{etiqueta(e.estado)}}</td>
+                  </tr>
+                }
+                @empty {
+                  <tr>
+                    <td colspan="4">No tienes espacios asignados.</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      }
+      @case ('uso') {
+        <!-- aprobaciones por periodo -->
+        <section class="caja">
+          <h2>Aprobaciones por período</h2>
+          <div class="campos">
+            <label>
+              Desde
+              <input type="date" [(ngModel)]="desdeUso">
+            </label>
+            <label>
+              Hasta
+              <input type="date" [(ngModel)]="hastaUso">
+            </label>
+          </div>
+          <button (click)="consultarUso()">Consultar</button>
+          <div class="tabla-contenedor">
+            <table>
+              <thead>
+                <tr>
+                  <th>Espacio</th>
+                  <th>Aprobaciones del período</th>
+                  <th>Cancelaciones posteriores de esas aprobaciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (r of uso;track r.idEspacio) {
+                  <tr>
+                    <td>{{nombre(r.idEspacio)}}</td>
+                    <td>{{r.aprobadas}}</td>
+                    <td>{{r.canceladas}}</td>
+                  </tr>
+                }
+                @empty {
+                  <tr>
+                    <td colspan="3">Sin resultados.</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      }
+      @case ('horarios') {
+        <!-- horarios ordinarios -->
+        <section class="caja">
+          <h2>{{horario.idHorario?'Editar':'Registrar'}} horario ordinario</h2>
+          <form (ngSubmit)="guardarHorario()">
+            <div class="campos">
+              <label>
+                Espacio
+                <select name="espacio" [(ngModel)]="horario.idEspacio">
+                  <option [ngValue]="0">Seleccione</option>
+                  @for (e of datos.espacios;track e.idEspacio) {
+                    <option [ngValue]="e.idEspacio">{{e.nombreEspacio}}</option>
+                  }
+                </select>
+              </label>
+              <label>
+                Grupo
+                <select name="grupo" [(ngModel)]="horario.idGrupo">
+                  <option [ngValue]="0">Seleccione</option>
+                  @for (g of gruposHorario;track g.idGrupo) {
+                    <option [ngValue]="g.idGrupo">{{g.grupo}} · {{g.codigoAsignatura}}</option>
+                  }
+                </select>
+              </label>
+              <label>
+                Día
+                <select name="dia" [(ngModel)]="horario.diaSemana">
+                  @for (d of diasHorario;track d) {
+                    <option [value]="d">{{d}}</option>
+                  }
+                </select>
+              </label>
+              <label>
+                Inicio
+                <input type="time" name="inicio" [(ngModel)]="horario.horaInicio" required>
+              </label>
+              <label>
+                Fin
+                <input type="time" name="fin" [(ngModel)]="horario.horaFinalizacion" required>
+              </label>
+              <label>
+                Inicio de vigencia
+                <input type="date" name="desde" [(ngModel)]="horario.fechaInicioVigencia" required>
+              </label>
+              <label>
+                Fin de vigencia
+                <input type="date" name="hasta" [(ngModel)]="horario.fechaFinVigencia" required>
+              </label>
+            </div>
+            <button type="submit" [disabled]="ocupado">Guardar horario</button>
+            <button type="button" class="secundario" (click)="horario=nuevoHorario()">Limpiar</button>
+          </form>
+        </section>
+        <section class="caja">
+          <h2>Horarios registrados</h2>
+          <div class="tabla-contenedor">
+            <table>
+              <thead>
+                <tr>
+                  <th>Espacio</th>
+                  <th>Grupo</th>
+                  <th>Día</th>
+                  <th>Horario</th>
+                  <th>Vigencia</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (h of datos.horarios;track h.idHorario) {
+                  <tr>
+                    <td>{{nombre(h.idEspacio)}}</td>
+                    <td>{{h.idGrupo}}</td>
+                    <td>{{h.diaSemana}}</td>
+                    <td>{{h.horaInicio}} – {{h.horaFinalizacion}}</td>
+                    <td>{{h.fechaInicioVigencia}} – {{h.fechaFinVigencia}}</td>
+                    <td>
+                      <button (click)="editarHorario(h)">Editar</button>
+                      <button class="peligro" (click)="quitarHorario(h.idHorario)">Quitar</button>
+                    </td>
+                  </tr>
+                }
+                @empty {
+                  <tr>
+                    <td colspan="6">Sin horarios.</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      }
+      @case ('calendario') {
+        <!-- calendario de ocupacion -->
+        <section class="caja">
+          <h2>Calendario de ocupación de espacios académicos</h2>
+          <p>Consulta los horarios ordinarios vigentes, las reservas aprobadas y los bloqueos temporales de tus espacios asignados.</p>
+          <div class="campos">
+            <label>
+              Ir a fecha
+              <input type="date" [(ngModel)]="fecha" (change)="irAFecha()">
+            </label>
+            <label>
+              Espacio
+              <select [ngModel]="espacio" (ngModelChange)="espacio=$event; actualizarCalendario()">
+                <option [ngValue]="0">Todos</option>
+                @for (e of datos.espacios;track e.idEspacio) {
+                  <option [ngValue]="e.idEspacio">{{e.nombreEspacio}}</option>
+                }
+              </select>
+            </label>
+            <label>
+              Tipo de ocupación
+              <select [ngModel]="tipoOcupacion" (ngModelChange)="tipoOcupacion=$event; actualizarCalendario()">
+                <option value="todos">Todos</option>
+                <option value="ordinario">Ordinario</option>
+                <option value="extraordinario">Reserva extraordinaria</option>
+                <option value="bloqueo">Bloqueo temporal</option>
+                <option value="reserva">Reserva histórica</option>
+              </select>
+            </label>
+          </div>
+          <div class="leyenda-ocupacion" aria-label="Leyenda del calendario">
+            <span>
+              <i [style.background]="coloresOcupacion.ordinario">
+              </i>
+              Horario ordinario
+            </span>
+            <span>
+              <i [style.background]="coloresOcupacion.extraordinario">
+              </i>
+              Reserva extraordinaria aprobada
+            </span>
+            <span>
+              <i [style.background]="coloresOcupacion.bloqueo">
+              </i>
+              Bloqueo temporal
+            </span>
+            <span>
+              <i [style.background]="coloresOcupacion.reserva">
+              </i>
+              Reserva histórica
+            </span>
+          </div>
+          <div class="calendario-grid" #contenedorCalendario>
+          </div>
+          <h3>Agenda de ocupación de la semana visible</h3>
+          <div class="tabla-contenedor">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Espacio</th>
+                  <th>Horario</th>
+                  <th>Tipo de ocupación</th>
+                  <th>Detalle</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (e of eventos;track e.id) {
+                  <tr>
+                    <td>{{e.fecha}}</td>
+                    <td>{{e.espacio}}</td>
+                    <td>{{e.horaInicio}} – {{e.horaFin}}</td>
+                    <td>
+                      <span class="tipo-ocupacion" [style.background]="coloresOcupacion[e.tipo]">{{e.etiqueta}}</span>
+                    </td>
+                    <td>{{e.detalle}}</td>
+                  </tr>
+                }
+                @empty {
+                  <tr>
+                    <td colspan="5">No hay ocupación registrada para esta semana y filtros.</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <p class="nota-ocupacion">Los espacios en mantenimiento se consultan en el módulo Mantenimiento. Un intervalo sin eventos no garantiza disponibilidad: se aplican las reglas de reserva de PostgreSQL.</p>
+        </section>
+        <section class="caja">
+          <h2>Horarios ordinarios</h2>
+          <div class="tabla-contenedor">
+            <table>
+              <thead>
+                <tr>
+                  <th>Espacio</th>
+                  <th>Día</th>
+                  <th>Horario</th>
+                  <th>Vigencia</th>
+                  <th>Grupo</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (h of datos.horarios;track h.idHorario) {
+                  @if (!espacio||h.idEspacio===espacio) {
+                    <tr>
+                      <td>{{nombre(h.idEspacio)}}</td>
+                      <td>{{h.diaSemana}}</td>
+                      <td>{{h.horaInicio}} – {{h.horaFinalizacion}}</td>
+                      <td>{{h.fechaInicioVigencia}} – {{h.fechaFinVigencia}}</td>
+                      <td>{{h.idGrupo}}</td>
+                    </tr>
+                  }
+                }
+                @empty {
+                  <tr>
+                    <td colspan="5">No hay horarios registrados.</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      }
+      @case ('disponibilidad') {
+        <!-- disponibilidad de espacios -->
+        <section class="caja">
+          <h2>Registrar o editar disponibilidad</h2>
+          <p>El horario de esta tabla es informativo. Los bloqueos temporales restringen las reservas de acuerdo con las reglas de la base de datos.</p>
+          <form (ngSubmit)="guardarDisponibilidad()" class="campos">
+            <label>
+              Espacio
+              <select name="dispEspacio" [(ngModel)]="disponibilidad.idEspacio" [disabled]="!!disponibilidad.id" required>
+                <option [ngValue]="0">Seleccione</option>
+                @for (e of datos.espacios;track e.idEspacio) {
+                  <option [ngValue]="e.idEspacio">{{e.nombreEspacio}}</option>
+                }
+              </select>
+            </label>
+            <label>
+              Horario
+              <input name="dispHorario" [(ngModel)]="disponibilidad.horario" maxlength="200" placeholder="Lunes a viernes, 07:00 - 18:00" required>
+            </label>
+            <label>
+              Estado
+              <select name="dispEstado" [(ngModel)]="disponibilidad.estado">
+                <option value="Disponible">Disponible</option>
+                <option value="Reservado">Reservado</option>
+                <option value="En_mantenimiento">En mantenimiento</option>
+              </select>
+            </label>
+            <div class="acciones">
+              <button type="submit" [disabled]="ocupado||!disponibilidad.idEspacio||!disponibilidad.horario.trim()">Guardar</button>
+              <button type="button" class="secundario" (click)="limpiarDisponibilidad()">Limpiar</button>
+            </div>
+          </form>
+        </section>
+        <section class="caja">
+          <h2>Disponibilidad registrada</h2>
+          <div class="tabla-contenedor">
+            <table>
+              <thead>
+                <tr>
+                  <th>Espacio</th>
+                  <th>Horario</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (d of datos.disponibilidad;track d.idDisponibilidad) {
+                  <tr>
+                    <td>{{nombre(d.idEspacio)}}</td>
+                    <td>{{d.horario}}</td>
+                    <td>{{etiqueta(d.estado)}}</td>
+                    <td>
+                      <button class="secundario" (click)="editarDisponibilidad(d)">Editar</button>
+                      <button class="peligro" [disabled]="ocupado" (click)="quitar('disponibilidad',d.idEspacio,d.idDisponibilidad)">Eliminar</button>
+                    </td>
+                  </tr>
+                }
+                @empty {
+                  <tr>
+                    <td colspan="4">Sin registros.</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      }
+      @case ('bloqueos') {
+        <!-- bloqueos temporales -->
+        <section class="caja">
+          <h2>Nuevo bloqueo temporal</h2>
+          <form class="campos" (ngSubmit)="guardarBloqueo()">
+            <label>
+              Espacio
+              <select name="bloqEspacio" [(ngModel)]="bloqueo.idEspacio" required>
+                <option [ngValue]="0">Seleccione</option>
+                @for (e of datos.espacios;track e.idEspacio) {
+                  <option [ngValue]="e.idEspacio">{{e.nombreEspacio}}</option>
+                }
+              </select>
+            </label>
+            <label>
+              Fecha
+              <input name="bloqFecha" type="date" [(ngModel)]="bloqueo.fecha" required>
+            </label>
+            <label>
+              Inicio
+              <input name="bloqInicio" type="time" [(ngModel)]="bloqueo.horaInicio" required>
+            </label>
+            <label>
+              Fin
+              <input name="bloqFin" type="time" [(ngModel)]="bloqueo.horaFin" required>
+            </label>
+            <label>
+              Motivo
+              <input name="bloqMotivo" [(ngModel)]="bloqueo.motivo" maxlength="200" required>
+            </label>
+            <div class="acciones">
+              <button type="submit" [disabled]="ocupado||!bloqueo.idEspacio||!bloqueo.fecha||!bloqueo.motivo.trim()">Registrar bloqueo</button>
+            </div>
+          </form>
+        </section>
+        <section class="caja">
+          <h2>Bloqueos registrados</h2>
+          <div class="tabla-contenedor">
+            <table>
+              <thead>
+                <tr>
+                  <th>Espacio</th>
+                  <th>Fecha</th>
+                  <th>Horario</th>
+                  <th>Motivo</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (b of datos.bloqueos;track b.idBloqueo) {
+                  <tr>
+                    <td>{{nombre(b.idEspacio)}}</td>
+                    <td>{{b.fecha}}</td>
+                    <td>{{b.horaInicio}} – {{b.horaFin}}</td>
+                    <td>{{b.motivo}}</td>
+                    <td>
+                      <button class="peligro" [disabled]="ocupado" (click)="quitar('bloqueos',b.idEspacio,b.idBloqueo)">Quitar</button>
+                    </td>
+                  </tr>
+                }
+                @empty {
+                  <tr>
+                    <td colspan="5">Sin bloqueos.</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      }
+      @case ('mantenimiento') {
+        <!-- mantenimiento de espacios -->
+        <section class="caja">
+          <h2>Mantenimiento de espacios</h2>
+          <p>El procedimiento de PostgreSQL valida las reservas activas antes de bloquear un espacio.</p>
+          <div class="tabla-contenedor">
+            <table>
+              <thead>
+                <tr>
+                  <th>Espacio</th>
+                  <th>Estado</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (e of datos.espacios;track e.idEspacio) {
+                  <tr>
+                    <td>{{e.nombreEspacio}}</td>
+                    <td>{{etiqueta(e.estado)}}</td>
+                    <td>
+                      <button [disabled]="ocupado" (click)="mantenimiento(e)">{{e.estado==='En_mantenimiento'?'Finalizar mantenimiento':'Iniciar mantenimiento'}}</button>
+                    </td>
+                  </tr>
+                }
+                @empty {
+                  <tr>
+                    <td colspan="3">No tienes espacios asignados.</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      }
+      @case ('recursos') {
+        <!-- recursos de los espacios -->
+        <section class="caja">
+          <h2>Asignar recursos existentes</h2>
+          <form class="campos" (ngSubmit)="guardarRecurso()">
+            <label>
+              Espacio
+              <select name="recEspacio" [(ngModel)]="recurso.idEspacio">
+                <option [ngValue]="0">Seleccione</option>
+                @for (e of datos.espacios;track e.idEspacio) {
+                  <option [ngValue]="e.idEspacio">{{e.nombreEspacio}}</option>
+                }
+              </select>
+            </label>
+            <label>
+              Recurso
+              <select name="recId" [(ngModel)]="recurso.idRecurso">
+                <option [ngValue]="0">Seleccione</option>
+                @for (r of datos.catalogo;track r.idRecurso) {
+                  <option [ngValue]="r.idRecurso">{{r.nombre}}</option>
+                }
+              </select>
+            </label>
+            <label>
+              Cantidad
+              <input type="number" name="recCantidad" min="1" step="1" [(ngModel)]="recurso.cantidad" required>
+            </label>
+            <div class="acciones">
+              <button type="submit" [disabled]="ocupado||!recurso.idEspacio||!recurso.idRecurso||recurso.cantidad<1">Guardar cantidad</button>
+            </div>
+          </form>
+        </section>
+        <section class="caja">
+          <h2>Recursos de mis espacios</h2>
+          <div class="tabla-contenedor">
+            <table>
+              <thead>
+                <tr>
+                  <th>Espacio</th>
+                  <th>Recurso</th>
+                  <th>Cantidad</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (r of datos.recursos;track r.idEspacioRecurso) {
+                  <tr>
+                    <td>{{nombre(r.idEspacio)}}</td>
+                    <td>{{r.nombre}}</td>
+                    <td>{{r.cantidad}}</td>
+                    <td>
+                      <button class="secundario" (click)="editarRecurso(r)">Editar</button>
+                      <button class="peligro" [disabled]="ocupado" (click)="quitar('recursos',r.idEspacio,r.idEspacioRecurso)">Quitar</button>
+                    </td>
+                  </tr>
+                }
+                @empty {
+                  <tr>
+                    <td colspan="4">Sin recursos asignados.</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      }
+      @case ('reportes') {
+        <!-- incidencias de los espacios -->
+        <section class="caja">
+          <h2>Incidencias de mis espacios</h2>
+          <div class="tabla-contenedor">
+            <table>
+              <thead>
+                <tr>
+                  <th>Espacio</th>
+                  <th>Reportado por</th>
+                  <th>Fecha</th>
+                  <th>Descripción</th>
+                  <th>Estado / resolución</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (r of datos.reportes;track r.idReporte) {
+                  <tr>
+                    <td>{{nombre(r.idEspacio)}}</td>
+                    <td>{{r.carnetUsuario}}</td>
+                    <td>{{r.fechaHora}}</td>
+                    <td>
+                      {{r.descripcion}}
+                      @if (r.evidencia) {
+                        <p>Evidencia:{{r.evidencia}}</p>
+                      }
+                    </td>
+                    <td>
+                      {{etiqueta(r.estado)}}
+                      <p>{{r.resolucion}}</p>
+                    </td>
+                    <td>
+                      @if (r.estado!=='RESUELTA') {
+                        <button class="secundario" [disabled]="ocupado" (click)="resolver(r,'EN_PROCESO')">En proceso</button>
+                        <button class="aprobar" [disabled]="ocupado" (click)="resolver(r,'RESUELTA')">Resolver</button>
+                      }
+                    </td>
+                  </tr>
+                }
+                @empty {
+                  <tr>
+                    <td colspan="6">No hay incidencias registradas.</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      }
+      @case ('historial') {
+        <!-- historial de reservas -->
+        <section class="caja">
+          <h2>Historial de reservas de mis espacios</h2>
+          <p>Últimos 500 registros históricos disponibles.</p>
+          <div class="tabla-contenedor">
+            <table>
+              <thead>
+                <tr>
+                  <th>Solicitud</th>
+                  <th>Espacio</th>
+                  <th>Solicitante (carnet)</th>
+                  <th>Fecha de reserva</th>
+                  <th>Horario</th>
+                  <th>Estado</th>
+                  <th>Fecha de resolución</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (h of datos.historial;track h.idHistorial) {
+                  <tr>
+                    <td>{{h.idSolicitud}}</td>
+                    <td>{{nombre(h.idEspacio)}}</td>
+                    <td>{{h.carnetUsuario}}</td>
+                    <td>{{h.fecha}}</td>
+                    <td>{{h.horaInicio}} – {{h.horaFin}}</td>
+                    <td>{{etiqueta(h.estado)}}</td>
+                    <td>{{h.fechaResolucion}}</td>
+                  </tr>
+                }
+                @empty {
+                  <tr>
+                    <td colspan="7">No hay registros históricos.</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      }
+    }
+  </main>
 </div>
